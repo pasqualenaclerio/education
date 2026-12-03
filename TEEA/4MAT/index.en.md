@@ -30,6 +30,8 @@ _More topics coming soon. Formula sheets, exercises and solutions are in Italian
 
 **Review from the 3rd year: voltage and current dividers** — dividers with two resistances and potentiometer, with power and energy. <span class="chips-mat"><a class="chip vai" href="/education/TEEA/3MAT/programma/02-partitori-potenza-energia/index.en.html">Explanation</a> <a class="chip" href="/education/TEEA/3MAT/programma/02-partitori-potenza-energia/pdf/02-dividers-power-energy.pdf" download>PDF</a></span>
 
+**RC low-pass filter: calculation, breadboard and oscilloscope** — resistor and capacitor in series with the output across the capacitor, at 500 Hz, 2 kHz and 100 kHz: phasor calculations, breadboard assembly, connections to the function generator and the oscilloscope, reading the traces. <span class="chips-mat"><a class="chip es" href="/education/TEEA/4MAT/materiali/esercitazione-filtro-rc-oscilloscopio-4MAT.pdf" title="Lab worksheet (in Italian): 4 exercises with circuit, breadboard and oscilloscope screens" download>Exercises</a> <a class="chip sol" href="/education/TEEA/4MAT/materiali/soluzioni-esercitazione-filtro-rc-oscilloscopio-4MAT.pdf" title="In Italian" download>Solutions</a> <a class="chip vai" href="/education/TEEA/4MAT/laboratorio/filtri_rc/">RC filters lab</a></span>
+
 ## Laboratory
 
 <div class="app-grid">

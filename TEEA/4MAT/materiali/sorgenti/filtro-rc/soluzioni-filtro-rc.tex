@@ -1,0 +1,107 @@
+% Soluzioni della scheda TEEA 4MAT — Filtro RC passa-basso: calcolo, breadboard e oscilloscopio
+% Per rigenerare il PDF (da questa cartella, due volte per il numero di pagine):
+%   pdflatex -output-directory=../.. -jobname=soluzioni-esercitazione-filtro-rc-oscilloscopio-4MAT soluzioni-filtro-rc.tex
+\input{stile-filtro-rc}
+
+\newcommand{\pas}[1]{\par\hspace*{4mm}$\displaystyle #1$\par}
+\newcommand{\ris}[1]{\par\vspace{1mm}\hspace*{4mm}\colorbox{grigio}{\strut\ #1\ }\par}
+\newenvironment{blocco}{\par\noindent\begin{minipage}{\linewidth}}{\end{minipage}\par\vspace{4mm}}
+
+\begin{document}
+
+\intestazione{SOLUZIONI ESERCITAZIONE}
+
+\titolo{Filtro RC passa-basso -- Soluzioni}{Dati: $\bar V = 5\U{V}\ang{0}$ ($\VM = 5\U{V}$), $R = 1\U{k\Omega}$,
+$C = 100\U{nF}$. I moduli sono valori massimi e i risultati sono arrotondati a tre cifre significative; gli angoli si
+ricavano con tan$^{-1}$ della calcolatrice, in gradi.}
+
+\begin{blocco}
+\tipoin{Esercizio 1 -- I calcoli a $f_1 = 500\U{Hz}$}
+\pas{X_C = \frac{1}{2\pi f C} = \frac{1}{2\pi \cdot 500 \cdot 100 \cdot 10^{-9}} = 3183\U{\Omega}
+  \qquad \bar Z_C = 3183\U{\Omega}\ang{-90} \qquad X = -X_C = -3183\U{\Omega}}
+\pas{|Z_s| = \sqrt{R^2 + X^2} = \sqrt{1000^2 + 3183^2} = 3336\U{\Omega}
+  \qquad \varphi_{Zs} = \atan\frac{X}{R} = \atan\frac{-3183}{1000} = -72{,}6^\circ}
+\pas{\IM = \frac{\VM}{|Z_s|} = \frac{5\U{V}}{3336\U{\Omega}} = 1{,}50\U{mA}
+  \qquad \varphi_I = \varphi_V - \varphi_{Zs} = 0^\circ - (-72{,}6^\circ) = 72{,}6^\circ}
+\pas{V_C = \IM \cdot X_C = 1{,}499\U{mA} \cdot 3183\U{\Omega} = 4{,}77\U{V}
+  \qquad \varphi_{VC} = \varphi_I - 90^\circ = 72{,}6^\circ - 90^\circ = -17{,}4^\circ}
+\pas{V_R = \IM \cdot R = 1{,}499\U{mA} \cdot 1000\U{\Omega} = 1{,}50\U{V}
+  \qquad \varphi_{VR} = \varphi_I = 72{,}6^\circ}
+\pas{\text{verifica: } \bar V_R \text{ e } \bar V_C \text{ sono perpendicolari, perché } 72{,}6^\circ - (-17{,}4^\circ) = 90^\circ}
+\pas{\phantom{\text{verifica: }} \sqrt{V_R^2 + V_C^2} = \sqrt{1{,}50^2 + 4{,}77^2} = 5{,}00\U{V} = \VM \ \checkmark}
+\ris{$\bar Z_s = 3336\U{\Omega}\ang{-72{,}6}$ \quad $\bar I = 1{,}50\U{mA}\ang{72{,}6}$ \quad
+  $\bar V_C = 4{,}77\U{V}\ang{-17{,}4}$ \quad $\bar V_R = 1{,}50\U{V}\ang{72{,}6}$}
+\par\vspace{2mm}
+\attenzione{\textbf{Due errori da evitare.} \textbf{1)} Il componente è un condensatore: si scrive $\bar Z_C$ e $X_C$, non
+$\bar Z_L$ e $X_L$. \textbf{2)} La fase di $\bar V_C$ si ottiene sommando alla fase della corrente la fase di $\bar Z_C$
+($-90^\circ$), non quella di $\bar Z_s$: $\bar V_C$ \textbf{non} è in fase con $\bar V$. Se lo fosse, $\bar V_R + \bar V_C$ non
+darebbe $5\U{V}\ang{0}$. Usa $72{,}6^\circ$ e non $72^\circ$: con l'angolo arrotondato la verifica torna meno precisa.}
+\end{blocco}
+
+\begin{blocco}
+\tipoin{Esercizio 2 -- La tabella completa}
+{\footnotesize\renewcommand{\arraystretch}{1.6}\setlength{\tabcolsep}{3pt}
+\rowcolors{2}{white}{riga}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{11mm} >{\raggedright\arraybackslash}p{11mm} >{\raggedright\arraybackslash}p{11mm} X X X l@{}}
+\rowcolor{grigio} & $X_C$ & $|Z_s|$ & $\varphi_{Zs}$ & $\bar I$ & $\bar V_C$ & $\bar V_R$ & $\sqrt{V_R^2 + V_C^2}$\\
+$f_1 = 500\U{Hz}$ & $3183\U{\Omega}$ & $3336\U{\Omega}$ & $-72{,}6^\circ$ & $1{,}50\U{mA}\ang{72{,}6}$ & $\mathbf{4{,}77\U{V}\ang{-17{,}4}}$ & $1{,}50\U{V}\ang{72{,}6}$ & $5{,}00\U{V}$\\
+$f_2 = 2\U{kHz}$ & $796\U{\Omega}$ & $1278\U{\Omega}$ & $-38{,}5^\circ$ & $3{,}91\U{mA}\ang{38{,}5}$ & $\mathbf{3{,}11\U{V}\ang{-51{,}5}}$ & $3{,}91\U{V}\ang{38{,}5}$ & $5{,}00\U{V}$\\
+$f_3 = 100\U{kHz}$ & $15{,}9\U{\Omega}$ & $1000\U{\Omega}$ & $-0{,}9^\circ$ & $5{,}00\U{mA}\ang{0{,}9}$ & $\mathbf{79{,}6\U{mV}\ang{-89{,}1}}$ & $5{,}00\U{V}\ang{0{,}9}$ & $5{,}00\U{V}$\\
+\end{tabularx}}
+\par\vspace{3mm}
+I triangoli delle tensioni alle tre frequenze (stessa scala: la freccia di $\bar V$ è lunga $5\U{V}$). Al crescere della
+frequenza $\bar V_C$ si accorcia e ruota verso $-90^\circ$, mentre $\bar V_R$ si allunga fino a coincidere quasi con $\bar V$.
+\par\vspace{2mm}
+{\centering
+\fasoriRC{$f_1 = 500\U{Hz}$}{0.9}{72.56}{}\hfill
+\fasoriRC{$f_2 = 2\U{kHz}$}{2.347}{38.51}{}\hfill
+\fasoriRC{$f_3 = 100\U{kHz}$}{3.0}{0.91}{}\par}
+\end{blocco}
+
+\begin{blocco}
+\tipoin{Parte 5 -- Le schermate dell'oscilloscopio}
+Un periodo occupa 10 divisioni; una divisione è fatta di 5 parti da $0{,}2\U{div}$. CH2 è sempre più a destra di CH1:
+$\bar V_C$ è \textbf{in ritardo} su $\bar V$.
+\par\vspace{3mm}
+\schermo{$f_1 = 500\U{Hz}$}{2 V/div}{2 V/div}{0,2 ms/div}{2.5}{2.385}{0.484}{1}\hfill
+\schermo{$f_2 = 2\U{kHz}$}{2 V/div}{1 V/div}{50 $\mu$s/div}{2.5}{3.113}{1.430}{1}\hfill
+\schermo{$f_3 = 100\U{kHz}$}{2 V/div}{20 mV/div}{1 $\mu$s/div}{2.5}{3.978}{2.475}{1}
+\par\vspace{4mm}
+{\small\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}X X X@{}}
+CH2: $2{,}4\U{div} \cdot 2\U{V/div} \approx 4{,}8\U{V}$ &
+CH2: $3{,}1\U{div} \cdot 1\U{V/div} \approx 3{,}1\U{V}$ &
+CH2: $4\U{div} \cdot 20\U{mV/div} \approx 80\U{mV}$\\
+$\Delta t \approx 0{,}5\U{div} \cdot 0{,}2\U{ms} = 0{,}1\U{ms}$ &
+$\Delta t \approx 1{,}4\U{div} \cdot 50\U{\mu s} = 70\U{\mu s}$ &
+$\Delta t \approx 2{,}5\U{div} \cdot 1\U{\mu s} = 2{,}5\U{\mu s}$\\
+$\Delta\varphi \approx \frac{0{,}1}{2} \cdot 360^\circ = 18^\circ$ &
+$\Delta\varphi \approx \frac{70}{500} \cdot 360^\circ \approx 50^\circ$ &
+$\Delta\varphi \approx \frac{2{,}5}{10} \cdot 360^\circ = 90^\circ$\\
+(calcolato: $4{,}77\U{V}\ang{-17{,}4}$) & (calcolato: $3{,}11\U{V}\ang{-51{,}5}$) & (calcolato: $79{,}6\U{mV}\ang{-89{,}1}$)\\
+\end{tabularx}}
+\par\vspace{2mm}
+{\small Le letture sullo schermo valgono al più una parte (0,2 div): per questo i valori misurati si avvicinano a quelli
+calcolati senza coincidere. A $100\U{kHz}$ la tensione su CH1 può scendere un po', perché il generatore ha una sua resistenza
+interna (di solito $50\U{\Omega}$): se serve si riporta il picco a $5\U{V}$ con l'ampiezza.}
+\end{blocco}
+
+\begin{blocco}
+\tipoin{Esercizio 4 -- Che cosa noti?}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item[\textbf{a)}] Il modulo di $V_C$ passa da $4{,}77\U{V}$ a $3{,}11\U{V}$ e poi a $0{,}08\U{V}$. Quando $f$ aumenta $X_C$
+  diminuisce: il condensatore «si chiude», ai suoi capi resta poca tensione e quasi tutta la tensione cade su $R$.
+\item[\textbf{b)}] La fase di $V_C$ va da circa $0^\circ$ (a frequenza bassa) verso $-90^\circ$ (a frequenza alta).
+\item[\textbf{c)}] $f_c = \dfrac{1}{2\pi R C} = \dfrac{1}{2\pi \cdot 1000 \cdot 100 \cdot 10^{-9}} \approx 1{,}59\U{kHz}$.
+  Qui $X_C = R$, il triangolo delle tensioni è isoscele e
+  \[ \bar V_C = \frac{5}{\sqrt 2}\U{V}\ang{-45} \approx 3{,}54\U{V}\ang{-45} \]
+  $f_2 = 2\U{kHz}$ è già sopra $f_c$: per questo $V_C = 3{,}11\U{V}$ è sotto $3{,}54\U{V}$ e la fase ($-51{,}5^\circ$) va oltre $-45^\circ$.
+\item[\textbf{d)}] Con la formula si ritrovano i moduli della tabella:
+  \[ \frac{5}{\sqrt{1 + (500/1592)^2}} = 4{,}77\U{V} \qquad \frac{5}{\sqrt{1 + (2000/1592)^2}} = 3{,}11\U{V}
+     \qquad \frac{5}{\sqrt{1 + (100\,000/1592)^2}} = 0{,}0796\U{V} \]
+  Il circuito lascia passare all'uscita le frequenze \textbf{basse} (sotto $f_c$) e attenua quelle alte: è un filtro
+  \textbf{passa-basso}.
+\end{itemize}
+\end{blocco}
+
+\end{document}

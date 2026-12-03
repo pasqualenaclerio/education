@@ -1,0 +1,213 @@
+% Scheda TEEA 4MAT — Filtro RC passa-basso: calcolo, breadboard e oscilloscopio
+% Esercizio ideato dal prof. Pasquale Naclerio.
+% Per rigenerare il PDF (da questa cartella, due volte per il numero di pagine):
+%   pdflatex -output-directory=../.. -jobname=esercitazione-filtro-rc-oscilloscopio-4MAT esercitazione-filtro-rc.tex
+\input{stile-filtro-rc}
+
+\newcommand{\riga}[1][30mm]{\underline{\hspace{#1}}}
+\newcommand{\fasori}{\begin{tikzpicture}
+  \draw[black!45, line width=0.4pt] (0,0) rectangle (62mm,48mm);
+  \draw[black!35, dashed, line width=0.3pt] (4mm,24mm) -- (58mm,24mm);
+  \draw[black!35, dashed, line width=0.3pt] (31mm,3mm) -- (31mm,45mm);
+\end{tikzpicture}}
+\newenvironment{blocco}{\par\noindent\begin{minipage}{\linewidth}}{\end{minipage}\par\vspace{4mm}}
+
+\begin{document}
+
+\intestazione{ESERCITAZIONE DI TEEA}
+
+\titolo{Filtro RC passa-basso: calcolo, breadboard e oscilloscopio}{Un generatore sinusoidale alimenta un resistore e un
+condensatore in serie; l'uscita è la tensione sul condensatore. Prima \textbf{calcoli} correnti e tensioni a tre frequenze
+con i fasori, poi \textbf{monti} il circuito sulla breadboard e \textbf{misuri} con l'oscilloscopio. I moduli dei fasori sono
+valori massimi ($\VM$, $\IM$); gli angoli si ricavano con il tasto tan$^{-1}$ della calcolatrice, in gradi (DEG).}
+
+\textbf{COGNOME E NOME:} \riga[95mm] \hfill \textbf{CLASSE:} \riga[22mm]
+
+\begin{blocco}
+\tipoin{1 -- Il circuito}
+\begin{minipage}[c]{0.44\linewidth}\centering\schemaRC\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}l l@{}}
+\textbf{Generatore} & sinusoidale, $\bar V = 5\U{V}\ang{0}$\\
+& ($\VM = 5\U{V}$, cioè $10\U{V_{pp}}$)\\
+\textbf{Resistore} & $R = 1\U{k\Omega}$ (marrone, nero, rosso, oro)\\
+\textbf{Condensatore} & $C = 100\U{nF}$ (sigla 104)\\
+\textbf{Frequenze} & $f_1 = 500\U{Hz}$, \ $f_2 = 2\U{kHz}$, \ $f_3 = 100\U{kHz}$\\
+\textbf{Uscita} & $\bar V_C$, tensione ai capi di $C$\\
+\end{tabular}
+\end{minipage}
+\par\vspace{2mm}
+$R$ e $C$ sono \textbf{in serie}: li attraversa la stessa corrente $\bar I$ e le loro tensioni sommate (come fasori) danno la
+tensione del generatore, $\bar V = \bar V_R + \bar V_C$. Con l'oscilloscopio guardiamo l'ingresso $\bar V$ sul canale CH1 e
+l'uscita $\bar V_C$ sul canale CH2.
+\end{blocco}
+
+\begin{blocco}
+\tipoin{2 -- I calcoli}
+\nota{\textbf{Formule.} \ \mbox{$X_C = \dfrac{1}{2\pi f C}$} \quad \mbox{$\bar Z_C = X_C \ang{-90}$} \quad
+\mbox{$X = -X_C$} \quad \mbox{$|Z_s| = \sqrt{R^2 + X^2}$} \quad \mbox{$\varphi_{Zs} = \atan(X/R)$}\\[1mm]
+\mbox{$\IM = \VM / |Z_s|$} \quad \mbox{$\varphi_I = \varphi_V - \varphi_{Zs}$} \qquad
+\mbox{$V_C = \IM \cdot X_C$}, \ \mbox{$\varphi_{VC} = \varphi_I - 90^\circ$} \qquad
+\mbox{$V_R = \IM \cdot R$}, \ \mbox{$\varphi_{VR} = \varphi_I$}\\[1mm]
+Sul condensatore la tensione è \textbf{in ritardo di $90^\circ$} sulla corrente: alla fase della corrente si toglie $90^\circ$
+(la fase di $\bar Z_C$, non quella di $\bar Z_s$). Sul resistore tensione e corrente sono in fase.}
+\end{blocco}
+
+\begin{blocco}
+\textbf{Esercizio 1. A $f_1 = 500\U{Hz}$ calcola passo per passo $X_C$, l'impedenza della serie $\bar Z_s$, la corrente
+$\bar I$, le tensioni $\bar V_C$ e $\bar V_R$. Disegna nel riquadro il triangolo delle tensioni $\bar V = \bar V_R + \bar V_C$
+e verifica che torni la tensione del generatore.}
+\par\vspace{2mm}
+\begin{minipage}[t]{66mm}\vspace{0pt}\fasori\end{minipage}\hfill
+\begin{minipage}[t]{\dimexpr\linewidth-70mm}\vspace{0pt}\renewcommand{\arraystretch}{2.05}
+\begin{tabular}{@{}l@{}}
+$X_C = 1/(2\pi f C) =$ \riga[36mm]\\
+$X = -X_C =$ \riga[22mm] \ $\bar Z_C =$ \riga[14mm] $\angle$ \riga[9mm]\\
+$|Z_s| = \sqrt{R^2 + X^2} =$ \riga[34mm]\\
+$\varphi_{Zs} = \atan(X/R) =$ \riga[34mm]\\
+$\bar I =$ \riga[22mm] $\angle$ \riga[14mm]\\
+$\bar V_C =$ \riga[22mm] $\angle$ \riga[14mm]\\
+$\bar V_R =$ \riga[22mm] $\angle$ \riga[14mm]\\
+verifica: $\sqrt{V_R^2 + V_C^2} =$ \riga[30mm]\\
+\end{tabular}
+\end{minipage}
+\end{blocco}
+
+\begin{blocco}
+\textbf{Esercizio 2. Ripeti i calcoli alle frequenze $f_2 = 2\U{kHz}$ e $f_3 = 100\U{kHz}$ e completa la tabella (nella prima
+riga riporta i risultati dell'esercizio 1).}
+\par\vspace{2mm}
+{\small\renewcommand{\arraystretch}{2.6}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{|l|X|X|X|X|X|X|X|}
+\hline
+\rowcolor{grigio} & $X_C$ & $|Z_s|$ & $\varphi_{Zs}$ & $\bar I$ & $\bar V_C$ & $\bar V_R$ & $\sqrt{V_R^2 + V_C^2}$\\ \hline
+$f_1 = 500\U{Hz}$ & & & & & & & \\ \hline
+$f_2 = 2\U{kHz}$ & & & & & & & \\ \hline
+$f_3 = 100\U{kHz}$ & & & & & & & \\ \hline
+\end{tabularx}}
+\end{blocco}
+
+\begin{blocco}
+\tipoin{3 -- I collegamenti con gli strumenti}
+{\centering\collegamenti\par}
+\vspace{2mm}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Generatore di funzioni}: forma d'onda sinusoidale, frequenza $f_1 = 500\U{Hz}$, ampiezza $10\U{V_{pp}}$
+  (cioè $\VM = 5\U{V}$). Morsetto \textcolor{red!75!black}{\textbf{rosso}} sul nodo A, morsetto \textbf{nero} sulla massa.
+\item \textbf{Oscilloscopio}: sonda \textcolor{ch1}{\textbf{CH1}} sul nodo A (ingresso $\bar V$), sonda
+  \textcolor{ch2}{\textbf{CH2}} sul nodo B (uscita $\bar V_C$). Trigger su CH1, fronte di salita, al centro dello schermo.
+\item Controlla su CH1 che il picco sia davvero $5\U{V}$: se serve, correggi l'ampiezza del generatore.
+\end{itemize}
+\attenzione{\textbf{Attenzione alle masse.} La massa del generatore e i coccodrilli di massa delle due sonde sono collegati
+tra loro dentro gli strumenti. Vanno messi \textbf{tutti sullo stesso punto}, la massa del circuito (il filo in basso).
+Un coccodrillo di massa sul nodo A o sul nodo B metterebbe in cortocircuito una parte del circuito.}
+\end{blocco}
+
+\begin{blocco}
+\tipoin{4 -- Dal circuito alla breadboard}
+Per passare dallo schema alla breadboard si ragiona sui \textbf{nodi}: un nodo è un insieme di punti collegati tra loro da
+fili. Sulla breadboard un nodo è una \textbf{colonna di 5 fori} (a--e, collegati tra loro all'interno) oppure il
+\textbf{binario} $-$, collegato per tutta la sua lunghezza.
+\par\vspace{2mm}
+\begin{minipage}[c]{0.44\linewidth}\centering\schemaNodi\end{minipage}\hfill
+\begin{minipage}[c]{0.53\linewidth}
+\textbf{Passo 1 -- Trova i nodi nello schema.} Il circuito ha tre nodi: \textcolor{nodoA}{\textbf{A}} tra generatore e
+resistore, \textcolor{nodoB}{\textbf{B}} tra resistore e condensatore, e la \textcolor{nodoM}{\textbf{massa}}, il filo in
+basso. Diamo a ogni nodo un colore e lo terremo uguale in tutti i disegni.
+\end{minipage}
+\par\vspace{4mm}
+\textbf{Passo 2 -- Ridisegna lo schema mettendo ogni nodo su una striscia.} Il nodo A diventa la colonna 8, il nodo B la
+colonna 16, la massa il binario $-$. Il condensatore non può stare tutto in una colonna: lo mettiamo tra la colonna 16 e la
+colonna 20 e portiamo la colonna 20 sul binario $-$ con un \textbf{ponticello} (un filo corto). I componenti sono ancora
+disegnati con i simboli dello schema, ma nelle posizioni che avranno sulla breadboard.
+\par\vspace{2mm}
+{\centering\schemaStrisce\par}
+\end{blocco}
+
+\begin{blocco}
+\textbf{Passo 3 -- Monta i componenti.} Stessa disposizione del passo 2, con i componenti veri: il resistore in riga c tra
+le colonne 8 e 16, il condensatore ceramico (sigla 104) in riga b tra le colonne 16 e 20, il ponticello dalla colonna 20 al
+binario $-$. I fori colorati sono i nodi del circuito; i cerchietti bianchi sono i punti in cui entra un piedino.
+\par\vspace{2mm}
+{\centering\breadboardComponenti\par}
+\par\vspace{4mm}
+\textbf{Passo 4 -- Collega generatore e sonde.} Il generatore va tra il nodo A e la massa, CH1 sul nodo A, CH2 sul nodo B;
+tutti i coccodrilli di massa sul binario $-$. I cavi passano sopra la breadboard: toccano solo dove c'è il cerchietto bianco.
+\par\vspace{2mm}
+{\centering\breadboard\par}
+\end{blocco}
+
+\begin{blocco}
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\rowcolor{grigio} \textbf{Elemento} & \textbf{Dove va collegato}\\
+resistore $R = 1\U{k\Omega}$ & riga c, tra la colonna 8 (nodo A) e la colonna 16 (nodo B)\\
+condensatore $C = 100\U{nF}$ (104) & riga b, tra la colonna 16 (nodo B) e la colonna 20\\
+ponticello & dalla colonna 20 (riga a) al binario $-$ (massa)\\
+generatore, morsetto rosso & colonna 8, riga e (nodo A)\\
+generatore, morsetto nero & binario $-$ (massa)\\
+sonda CH1 & punta in colonna 8, riga a (nodo A); coccodrillo di massa sul binario $-$\\
+sonda CH2 & punta in colonna 16, riga a (nodo B); coccodrillo di massa sul binario $-$\\
+\end{tabularx}}
+\par\vspace{1mm}
+{\small \textbf{Controllo prima di accendere:} nessun piedino di $R$ o di $C$ deve stare nella stessa colonna dell'altro
+piedino (sarebbe in cortocircuito), e nessun coccodrillo di massa deve essere sulle colonne 8 o 16.}
+\end{blocco}
+
+\begin{blocco}
+\tipoin{5 -- Le misure all'oscilloscopio}
+In ogni schermata la base dei tempi è scelta in modo che \textbf{un periodo occupi le 10 divisioni} ($T = 10\U{div}$) e CH1
+passa per lo zero in salita al centro. \textbf{Prima del laboratorio} disegna in ogni schermo la traccia di CH2 che ti
+aspetti dai calcoli; \textbf{in laboratorio} imposta l'oscilloscopio come indicato, misura e completa.
+\par\vspace{3mm}
+\schermo{$f_1 = 500\U{Hz}$}{2 V/div}{2 V/div}{0,2 ms/div}{2.5}{0}{0}{0}\hfill
+\schermo{$f_2 = 2\U{kHz}$}{2 V/div}{1 V/div}{50 $\mu$s/div}{2.5}{0}{0}{0}\hfill
+\schermo{$f_3 = 100\U{kHz}$}{2 V/div}{20 mV/div}{1 $\mu$s/div}{2.5}{0}{0}{0}
+\par\vspace{4mm}
+{\small\renewcommand{\arraystretch}{2.1}
+\begin{tabularx}{\linewidth}{@{}X X X@{}}
+CH2: \riga[9mm] div $\to$ $V_C =$ \riga[12mm] & CH2: \riga[9mm] div $\to$ $V_C =$ \riga[12mm] & CH2: \riga[9mm] div $\to$ $V_C =$ \riga[12mm]\\
+$\Delta t =$ \riga[9mm] div $=$ \riga[14mm] & $\Delta t =$ \riga[9mm] div $=$ \riga[14mm] & $\Delta t =$ \riga[9mm] div $=$ \riga[14mm]\\
+$\Delta\varphi = \frac{\Delta t}{T} \cdot 360^\circ =$ \riga[12mm] & $\Delta\varphi = \frac{\Delta t}{T} \cdot 360^\circ =$ \riga[12mm] & $\Delta\varphi = \frac{\Delta t}{T} \cdot 360^\circ =$ \riga[12mm]\\
+\end{tabularx}}
+\par\vspace{1mm}
+{\small $\Delta t$ è la distanza tra il passaggio per lo zero in salita di CH1 (al centro) e quello di CH2. Se CH2 è più a
+destra, $V_C$ è \textbf{in ritardo} su $V$ e la sua fase è $-\Delta\varphi$.}
+\end{blocco}
+
+\begin{blocco}
+\textbf{Esercizio 3. Confronta i valori calcolati con quelli misurati.}
+\par\vspace{2mm}
+{\small\renewcommand{\arraystretch}{2.4}
+\begin{tabularx}{\linewidth}{|l|X|X|X|X|}
+\hline
+\rowcolor{grigio} & $V_C$ calcolato & $V_C$ misurato & fase di $V_C$ calcolata & fase di $V_C$ misurata\\ \hline
+$f_1 = 500\U{Hz}$ & & & & \\ \hline
+$f_2 = 2\U{kHz}$ & & & & \\ \hline
+$f_3 = 100\U{kHz}$ & & & & \\ \hline
+\end{tabularx}}
+\end{blocco}
+
+\begin{blocco}
+\tipoin{6 -- Che cosa noti?}
+\renewcommand{\arraystretch}{1.2}
+\textbf{Esercizio 4.} Rispondi guardando la tabella dell'esercizio 2 e le schermate.
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item[\textbf{a)}] Come cambia il modulo di $V_C$ quando la frequenza aumenta? Spiegalo con la reattanza $X_C$.\\[2mm]
+  \riga[\linewidth]\\[3mm]\riga[\linewidth]
+\item[\textbf{b)}] Come cambia la fase di $V_C$? Tra quali valori si muove?\\[2mm]
+  \riga[\linewidth]\\[3mm]\riga[\linewidth]
+\item[\textbf{c)}] La \textbf{frequenza di taglio} è quella in cui $X_C = R$: $f_c = \dfrac{1}{2\pi R C} =$ \riga[30mm].
+  Quanto valgono $V_C$ e la sua fase a questa frequenza? Perché a $f_2 = 2\U{kHz}$ $V_C$ è già sotto quel valore?\\[2mm]
+  \riga[\linewidth]\\[3mm]\riga[\linewidth]
+\item[\textbf{d)}] Controlla i moduli di $V_C$ con la formula $V_C = \dfrac{\VM}{\sqrt{1 + (f/f_c)^2}}$. Perché il circuito si
+  chiama \textbf{passa-basso}?\\[2mm]
+  \riga[\linewidth]\\[3mm]\riga[\linewidth]
+\end{itemize}
+\par\vspace{1mm}
+{\small\textcolor{tipo}{\textbf{Per approfondire:}} con la web app \emph{Filtri RC} del laboratorio TEEA 4MAT (filtro passa
+basso) guarda come cambia l'uscita su tutta la gamma di frequenze.}
+\end{blocco}
+
+\end{document}

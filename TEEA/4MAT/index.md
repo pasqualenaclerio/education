@@ -30,6 +30,8 @@ _Altri argomenti in aggiornamento._
 
 **Ripasso dalla 3ª: partitori di tensione e di corrente** — partitore con due resistenze e potenziometro, con potenza ed energia. <span class="chips-mat"><a class="chip vai" href="/education/TEEA/3MAT/programma/02-partitori-potenza-energia/">Spiegazione</a> <a class="chip" href="/education/TEEA/3MAT/programma/02-partitori-potenza-energia/pdf/02-partitori-potenza-energia.pdf" download>PDF</a></span>
 
+**Filtro RC passa-basso: calcolo, breadboard e oscilloscopio** — resistore e condensatore in serie con l'uscita sul condensatore, a 500 Hz, 2 kHz e 100 kHz: calcoli con i fasori, montaggio sulla breadboard, collegamenti con generatore e oscilloscopio, lettura delle tracce. <span class="chips-mat"><a class="chip es" href="/education/TEEA/4MAT/materiali/esercitazione-filtro-rc-oscilloscopio-4MAT.pdf" title="Scheda di laboratorio: 4 esercizi con schema, breadboard e schermate dell'oscilloscopio" download>Esercizi</a> <a class="chip sol" href="/education/TEEA/4MAT/materiali/soluzioni-esercitazione-filtro-rc-oscilloscopio-4MAT.pdf" download>Soluzioni</a> <a class="chip vai" href="/education/TEEA/4MAT/laboratorio/filtri_rc/">Lab Filtri RC</a></span>
+
 ## Laboratorio
 
 <div class="app-grid">

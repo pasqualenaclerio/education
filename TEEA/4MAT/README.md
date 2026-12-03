@@ -18,6 +18,7 @@ _Programma in aggiornamento._
 ## Altri materiali
 
 - Ripasso dalla 3ª: [partitori di tensione e di corrente](../3MAT/programma/02-partitori-potenza-energia/) · [📄 PDF](../3MAT/programma/02-partitori-potenza-energia/pdf/02-partitori-potenza-energia.pdf)
+- Filtro RC passa-basso: calcolo, breadboard e oscilloscopio — [Esercizi](materiali/esercitazione-filtro-rc-oscilloscopio-4MAT.pdf) · [Soluzioni](materiali/soluzioni-esercitazione-filtro-rc-oscilloscopio-4MAT.pdf) · [web app Filtri RC](laboratorio/filtri_rc/)
 
 ## Laboratorio
 

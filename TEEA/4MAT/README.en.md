@@ -18,6 +18,7 @@ _Programme currently being updated._
 ## More materials
 
 - Review from the 3rd year: [voltage and current dividers](../3MAT/programma/02-partitori-potenza-energia/index.en.md) · [📄 PDF](../3MAT/programma/02-partitori-potenza-energia/pdf/02-dividers-power-energy.pdf)
+- RC low-pass filter: calculation, breadboard and oscilloscope — [Exercises](materiali/esercitazione-filtro-rc-oscilloscopio-4MAT.pdf) · [Solutions](materiali/soluzioni-esercitazione-filtro-rc-oscilloscopio-4MAT.pdf) *(in Italian)* · [RC filters web app](laboratorio/filtri_rc/)
 
 ## Laboratory
 
