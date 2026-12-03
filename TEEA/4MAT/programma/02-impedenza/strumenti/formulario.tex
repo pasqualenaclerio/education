@@ -59,6 +59,16 @@
 \fancyfoot[L]{\scriptsize\color{tenue}Prof. Pasquale Naclerio \per{} TEEA 4MAT \per{} Formulario}
 \fancyfoot[R]{\scriptsize\color{tenue}Pagina \thepage\ di \pageref{LastPage}}
 
+% valori massimi: pedice m in tondo, come sul sito
+\newcommand{\VM}{V_{\mathrm{m}}}
+\newcommand{\IM}{I_{\mathrm{m}}}
+% formule un po' più piccole che in LV01, così il formulario sta in una pagina
+\renewcommand{\F}[1]{\par\vspace{2pt}{\centering\large$\displaystyle #1$\par}\vspace{2pt}}
+\renewtcolorbox{blocco}[1]{enhanced, breakable=false, colback=white, colframe=verde, boxrule=0.6pt,
+  leftrule=3pt, arc=1.5pt, left=6pt, right=6pt, top=2pt, bottom=3pt,
+  title={\bfseries #1}, coltitle=verde, colbacktitle=fondo, fonttitle=\normalsize,
+  toptitle=1pt, bottomtitle=1pt, before skip=0pt, after skip=3.2mm}
+
 \begin{document}
 
 \intestazione{TEEA --- 4MAT \per{} Argomento 2 \per{} FORMULARIO}
@@ -67,15 +77,18 @@
 
 \begin{multicols}{2}
 
-\begin{blocco}{Impedenza}
-\F{\bar{Z} = |Z| \angle \varphi}
-\F{|Z| = \frac{|V|}{|I|} \qquad \varphi = \varphi_V - \varphi_I}
-\leg{$|Z|$ in \ohm{} \quad $\varphi$ in gradi, tra $-180^\circ$ e $+180^\circ$ \quad moduli = valori efficaci}
+\begin{blocco}{Simboli}
+\F{\bar{V} = \VM \angle \varphi_V \qquad \bar{I} = \IM \angle \varphi_I}
+\leg{$\VM$, $\IM$: valore massimo = valore di picco = ampiezza = modulo del fasore}
+\leg{$\tan^{-1} x = \arctan x$ (arcotangente): tasto SHIFT + tan della calcolatrice, in gradi (\textbf{DEG})}
 \end{blocco}
 
-\begin{blocco}{Legge di Ohm in alternata}
-\F{|I| = \frac{|V|}{|Z|} \qquad \varphi_I = \varphi_V - \varphi}
-\F{|V| = |Z| \cdot |I| \qquad \varphi_V = \varphi_I + \varphi}
+\begin{blocco}{Impedenza e legge di Ohm in alternata}
+\F{\bar{Z} = |Z| \angle \varphi}
+\F{|Z| = \frac{\VM}{\IM} \qquad \varphi = \varphi_V - \varphi_I}
+\F{\IM = \frac{\VM}{|Z|} \qquad \varphi_I = \varphi_V - \varphi}
+\F{\VM = |Z| \cdot \IM \qquad \varphi_V = \varphi_I + \varphi}
+\leg{$|Z|$ in \ohm{} \quad angoli in gradi, tra $-180^\circ$ e $+180^\circ$}
 \end{blocco}
 
 \begin{blocco}{Tipo di carico}
@@ -98,32 +111,41 @@ $-90^\circ$ & capacitivo puro & anticipo $90^\circ$\\
 \F{\bar{Z}_R = R \angle 0^\circ}
 \F{X_L = 2\pi f L \qquad \bar{Z}_L = X_L \angle {+90^\circ}}
 \F{X_C = \frac{1}{2\pi f C} \qquad \bar{Z}_C = X_C \angle {-90^\circ}}
-\leg{$2\pi f = \omega$ \quad $L$ in H, $C$ in F, $f$ in Hz}
-\leg{in continua: L = cortocircuito, C = circuito aperto}
+\leg{$L$ in H, $C$ in F, $f$ in Hz \quad $2\pi f = \omega$ \quad in continua: L = cortocircuito, C = aperto}
 \leg{$1\U{mH} = 10^{-3}\U{H}$ \quad $1\,\mu\mathrm{F} = 10^{-6}\U{F}$ \quad $1\U{nF} = 10^{-9}\U{F}$ \quad $1\U{kHz} = 10^{3}\U{Hz}$}
 \end{blocco}
-
-\columnbreak
 
 \begin{blocco}{Formule inverse}
 \F{f = \frac{X_L}{2\pi L} \qquad L = \frac{X_L}{2\pi f}}
 \F{f = \frac{1}{2\pi C X_C} \qquad C = \frac{1}{2\pi f X_C}}
 \end{blocco}
 
-\begin{blocco}{Circuiti in serie (stessa corrente)}
-\F{X = X_L - X_C}
-\F{|Z| = \sqrt{R^2 + X^2} \qquad \varphi = \arctan\frac{X}{R}}
-\F{V_R = R\,|I| \qquad V_X = |X|\,|I|}
-\F{|V| = \sqrt{V_R^2 + V_X^2}}
-\leg{$X > 0$: induttivo \quad $X < 0$: capacitivo \quad RL: $X = X_L$ \quad RC: $X = -X_C$}
+\columnbreak
+
+\begin{blocco}{Serie: stessa corrente, si sommano le impedenze}
+{\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+circuito & reattanza totale & segno di $X$\\
+\midrule
+RL & $X = X_L$ & sempre $+$\\
+RC & $X = -X_C$ & sempre $-$\\
+RLC & $X = X_L - X_C$ & $+$ se $X_L > X_C$, $-$ se $X_L < X_C$\\
+\bottomrule
+\end{tabularx}}
+\F{|Z| = \sqrt{R^2 + X^2} \qquad \varphi = \tan^{-1}\frac{X}{R}}
+\F{V_R = R \cdot \IM \qquad V_X = |X| \cdot \IM}
+\F{\VM = \sqrt{V_R^2 + V_X^2}}
+\leg{$X_L$ verso l'alto, $X_C$ verso il basso \quad $X > 0$: induttivo \quad $X < 0$: capacitivo}
 \end{blocco}
 
-\begin{blocco}{Circuiti in parallelo (stessa tensione)}
-\F{I_R = \frac{|V|}{R} \quad I_L = \frac{|V|}{X_L} \quad I_C = \frac{|V|}{X_C}}
-\F{|I| = \sqrt{I_R^2 + (I_C - I_L)^2}}
-\F{\varphi_I = \arctan\frac{I_C - I_L}{I_R}}
-\F{|Z| = \frac{|V|}{|I|} \qquad \varphi = -\varphi_I}
-\leg{con $\bar{V}$ a $0^\circ$ \quad $I_R$ a $0^\circ$, $I_L$ a $-90^\circ$, $I_C$ a $+90^\circ$}
+\begin{blocco}{Parallelo: stessa tensione, si sommano le correnti}
+\F{I_R = \frac{\VM}{R} \qquad I_L = \frac{\VM}{X_L} \qquad I_C = \frac{\VM}{X_C}}
+\F{\IM = \sqrt{I_R^2 + (I_C - I_L)^2}}
+\F{\varphi_I = \tan^{-1}\frac{I_C - I_L}{I_R}}
+\F{|Z| = \frac{\VM}{\IM} \qquad \varphi = -\varphi_I}
+\leg{$\bar{V}$ e $I_R$ a $0^\circ$ \quad $I_L$ a $-90^\circ$ (in giù) \quad $I_C$ a $+90^\circ$ (in su)}
+\leg{senza C: $I_C = 0$ \quad senza L: $I_L = 0$}
 \end{blocco}
 
 \begin{blocco}{Risonanza ($X_L = X_C$)}
@@ -131,8 +153,6 @@ $-90^\circ$ & capacitivo puro & anticipo $90^\circ$\\
 \leg{serie: $\bar{Z} = R \angle 0^\circ$, $|Z|$ minima, corrente massima e in fase}
 \leg{parallelo: $\bar{Z} = R \angle 0^\circ$, $|Z|$ massima, corrente minima}
 \end{blocco}
-
-
 
 \end{multicols}
 

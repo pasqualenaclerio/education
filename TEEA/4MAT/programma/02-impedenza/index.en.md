@@ -15,18 +15,27 @@ title: Impedance — TEEA 4MAT
 
 In DC a resistor is described by a single number, its resistance *R*. In AC a load does **two things**: it **limits** the current and it **shifts** it with respect to the voltage. So two numbers are needed to describe it, a magnitude and an angle: this is the **impedance**.
 
-This lesson uses phasors only: magnitudes, angles, Pythagoras' theorem and the arctangent.
+This lesson uses phasors only: magnitudes, angles, Pythagoras' theorem and the **tan⁻¹** key of the calculator.
 
 <div class="riquadro regole" markdown="1">
 <p class="tit">Conventions of this lesson</p>
 
-- The **length of a phasor** is the **RMS value**: the mains voltage is written V̄ = 230 V ∠ 0°, not 325 V ∠ 0°.
-- The **magnitude** of a phasor is written between two bars: \|*V*\|, \|*I*\|, \|*Z*\|.
+- The **length of a phasor** is the **peak value** of the sine wave: *V*<sub>m</sub> for the voltage, *I*<sub>m</sub> for the current. So the phasors are V̄ = *V*<sub>m</sub> ∠ *φ*<sub>V</sub> and Ī = *I*<sub>m</sub> ∠ *φ*<sub>I</sub>.
+- The voltages and currents of the single components (*V*<sub>R</sub>, *V*<sub>L</sub>, *I*<sub>R</sub>, *I*<sub>L</sub>, *I*<sub>C</sub>) are peak values too.
 - **Angles** are measured from the horizontal axis, counterclockwise, and are always given **between −180° and +180°**.
 - The angle of the impedance is **φ = φ<sub>V</sub> − φ<sub>I</sub>**: voltage phase minus current phase.
 - Every phasor diagram states **what one grid square is worth**, for example 1 square = 50 V.
 
-In LV01 phasors were as long as the amplitude *V*<sub>M</sub>. For impedance nothing changes: peak value and RMS value differ by the same factor √2, so the ratio between voltage and current is the same, *V*<sub>M</sub> / *I*<sub>M</sub> = \|*V*\| / \|*I*\|.
+**Many names, one quantity.** Amplitude, maximum value, peak value and magnitude (that is length) of the phasor are **the same thing**: the height the sine wave reaches. In LV01 we wrote it *V*<sub>M</sub>, in the Corrente alternata simulator it is called *V*<sub>max</sub> and in the Laboratorio delle impedenze **Modulo**: it is always *V*<sub>m</sub>.
+</div>
+
+<div class="riquadro regole" markdown="1">
+<p class="tit">Calculator symbols</p>
+
+- To find an angle from its tangent, use the **tan⁻¹** key of the calculator (usually **SHIFT** + **tan**). In this lesson we write it like this: *φ* = tan⁻¹(*X* / *R*).
+- In mathematics the same function is called **arctangent** and is written **arctan**: tan⁻¹ and arctan are **the same thing**. We use the calculator symbol; in books and websites you will also find arctan.
+- Before calculating, check that the calculator works in **degrees**: the display must show **D** or **DEG**, not R or RAD.
+- Try it: tan⁻¹(1) = **45°**.
 </div>
 
 ## From resistance to impedance
@@ -37,13 +46,13 @@ With a DC voltage source, the current in a resistor is found with Ohm's law, *I*
 
 ### In AC: how much current, and when
 
-Let's connect a load to the mains, 230 V and 50 Hz. The voltmeter reads 230 V and the ammeter 4.6 A (RMS values): the ratio is 230 V / 4.6 A = 50 Ω. On the oscilloscope, however, the current **does not reach its peak together with the voltage**: it arrives a little later, lagging by 30°.
+Let's connect a load to a 50 Hz sine-wave source and look at voltage and current on the oscilloscope. The voltage reaches *V*<sub>m</sub> = 325 V and the current *I*<sub>m</sub> = 6.5 A: the ratio is 325 V / 6.5 A = 50 Ω. However, the current **does not reach its peak together with the voltage**: it arrives a little later, lagging by 30°.
 
 ![The current is smaller than the voltage and arrives later: in the phasor diagram Ī lags V̄ by φ](img/carico-alternata.svg)
 
 So the load does two things:
 
-- it **limits** the current, that is it decides **how large** it is: the ratio 230 V / 4.6 A = 50 Ω;
+- it **limits** the current, that is it decides **how large** it is: the ratio 325 V / 6.5 A = 50 Ω;
 - it **shifts** the current, that is it decides **when** it arrives with respect to the voltage: the 30° angle between the two phasors.
 
 A single number is no longer enough: a **magnitude** and an **angle** are needed. This pair is called **impedance** and is written like a phasor:
@@ -54,7 +63,7 @@ A single number is no longer enough: a **magnitude** and an **angle** are needed
 
 | | In DC | In AC |
 |---|---|---|
-| **How much current flows?** | *I* = *V* / *R* | \|*I*\| = \|*V*\| / \|*Z*\| |
+| **How much current flows?** | *I* = *V* / *R* | *I*<sub>m</sub> = *V*<sub>m</sub> / \|*Z*\| |
 | **When does it arrive, compared with the voltage?** | meaningless: everything is constant | the angle *φ* tells you |
 | **What describes the load** | *R*: one number, in Ω | Z̄ = \|*Z*\| ∠ *φ*: a magnitude in Ω and an angle in degrees |
 
@@ -65,11 +74,10 @@ The **resistor** is the simplest case: the current is in phase with the voltage,
 
 Open the web app [Corrente alternata](/education/TEEA/4MAT/laboratorio/ca/) *(in Italian)*.
 
-- Leave the voltage as it is (*V*<sub>max</sub> = 325 V, that is 230 V RMS, and *f* = 50 Hz). Tick **Impedenza Z (carico)** and choose **Z libera**.
-- Set **Modulo \|Z\| = 50 Ω** and **Argomento φ<sub>Z</sub> = 0°**: voltage and current are in phase.
+- Leave the voltage as it is: *V*<sub>max</sub> = 325 V (our *V*<sub>m</sub>) and *f* = 50 Hz. Tick **Impedenza Z (carico)** and choose **Z libera**.
+- Set **Modulo \|Z\| = 50 Ω** and **Argomento φ<sub>Z</sub> = 0°**: voltage and current are in phase. In the **Le formule** box read *i*(*t*) = 6,5 · sin(314 *t* + 0°) A: the number in front of the sine is *I*<sub>m</sub> = 6.5 A.
 - Move the argument to **+30°**: the height of the current does not change, but the curve moves to the right, so it arrives later (**lagging**). With **−30°** it moves to the left (**leading**).
-- Untick **Scala verticale automatica**, so the scale stays fixed, and set the magnitude to **100 Ω**: the current becomes half as tall, the phase shift stays the same.
-- Tick **Valori efficaci** and read *V*<sub>eff</sub> and *I*<sub>eff</sub> (the RMS values).
+- Untick **Scala verticale automatica**, so the scale stays fixed, and set the magnitude to **100 Ω**: the current becomes half as tall (*I*<sub>m</sub> = 3.25 A), the phase shift stays the same.
 
 In the simulator the initial phases are called θ<sub>v</sub> and θ<sub>i</sub>; in this lesson we call them φ<sub>V</sub> and φ<sub>I</sub>. The argument slider only goes from −90° to +90°: the next section explains why.
 </div>
@@ -77,13 +85,13 @@ In the simulator the initial phases are called θ<sub>v</sub> and θ<sub>i</sub>
 <div class="riquadro domande" markdown="1">
 <p class="tit">Got it?</p>
 
-- **1.** A load with Z̄ = 100 Ω ∠ 30° is connected to the 230 V mains. What is the RMS current? Is it leading or lagging the voltage?
-- **2.** Two loads, connected to the same voltage, draw the same RMS current. In the first the current is in phase with the voltage, in the second it lags by 60°. Do they have the same impedance?
+- **1.** A load with Z̄ = 100 Ω ∠ 30° is supplied with *V*<sub>m</sub> = 230 V. What is *I*<sub>m</sub>? Is the current leading or lagging the voltage?
+- **2.** Two loads, connected to the same voltage, draw the same current *I*<sub>m</sub>. In the first the current is in phase with the voltage, in the second it lags by 60°. Do they have the same impedance?
 
 <details markdown="1">
 <summary>Answers</summary>
 
-- **1.** \|*I*\| = 230 V / 100 Ω = **2.3 A**, **lagging** by 30°, as in the example.
+- **1.** *I*<sub>m</sub> = 230 V / 100 Ω = **2.3 A**, **lagging** by 30°, as in the example.
 - **2.** **No.** They have the same magnitude \|*Z*\| but different angles: Z̄<sub>1</sub> = \|*Z*\| ∠ 0° and Z̄<sub>2</sub> = \|*Z*\| ∠ 60°.
 </details>
 </div>
@@ -94,7 +102,7 @@ In the simulator the initial phases are called θ<sub>v</sub> and θ<sub>i</sub>
 
 The impedance of a load is found from the phasors of the voltage across it and of the current through it:
 
-> **Magnitude:** \|*Z*\| = \|*V*\| / \|*I*\|  (in ohms, Ω)
+> **Magnitude:** \|*Z*\| = *V*<sub>m</sub> / *I*<sub>m</sub>  (in ohms, Ω)
 >
 > **Angle:** *φ* = *φ*<sub>V</sub> − *φ*<sub>I</sub>  (in degrees)
 >
@@ -104,7 +112,7 @@ The impedance of a load is found from the phasors of the voltage across it and o
 - The **angle** tells **by how much** the current is shifted with respect to the voltage, and in which direction.
 - If *φ*<sub>V</sub> − *φ*<sub>I</sub> falls outside the range from −180° to +180°, add or subtract 360°. For example 170° − (−170°) = 340° becomes 340° − 360° = −20°.
 
-Z̄ is drawn like a phasor, but it **does not represent a sine wave**. V̄ and Ī rotate together at the same speed *ω*, so the ratio of their lengths and the angle between them never change: Z̄ is a **stationary phasor**. It describes the load, not a quantity that changes with time, so it has neither an instantaneous value *z*(*t*) nor an RMS value.
+Z̄ is drawn like a phasor, but it **does not represent a sine wave**. V̄ and Ī rotate together at the same speed *ω*, so the ratio of their lengths and the angle between them never change: Z̄ is a **stationary phasor**. It describes the load, not a quantity that changes with time, so it has no instantaneous value *z*(*t*).
 
 **Example.** The voltage across a load is V̄ = 100 V ∠ 10° and the current through it is Ī = 2 A ∠ 55°.
 
@@ -122,13 +130,13 @@ As in DC, Ohm's law can be used in three ways, depending on what you are looking
 
 | You are looking for | Magnitude | Angle |
 |---|---|---|
-| **the impedance** Z̄ | \|*Z*\| = \|*V*\| / \|*I*\| | *φ* = *φ*<sub>V</sub> − *φ*<sub>I</sub> |
-| **the current** Ī | \|*I*\| = \|*V*\| / \|*Z*\| | *φ*<sub>I</sub> = *φ*<sub>V</sub> − *φ* |
-| **the voltage** V̄ | \|*V*\| = \|*Z*\| · \|*I*\| | *φ*<sub>V</sub> = *φ*<sub>I</sub> + *φ* |
+| **the impedance** Z̄ | \|*Z*\| = *V*<sub>m</sub> / *I*<sub>m</sub> | *φ* = *φ*<sub>V</sub> − *φ*<sub>I</sub> |
+| **the current** Ī | *I*<sub>m</sub> = *V*<sub>m</sub> / \|*Z*\| | *φ*<sub>I</sub> = *φ*<sub>V</sub> − *φ* |
+| **the voltage** V̄ | *V*<sub>m</sub> = \|*Z*\| · *I*<sub>m</sub> | *φ*<sub>V</sub> = *φ*<sub>I</sub> + *φ* |
 
 **Example.** A load with Z̄ = 40 Ω ∠ 30° is supplied with V̄ = 120 V ∠ 0°. What is the current?
 
-- **magnitude:** \|*I*\| = 120 V / 40 Ω = **3 A**
+- **magnitude:** *I*<sub>m</sub> = 120 V / 40 Ω = **3 A**
 - **angle:** *φ*<sub>I</sub> = 0° − 30° = **−30°**
 - **current:** **Ī = 3 A ∠ −30°**, lagging the voltage by 30°
 
@@ -161,9 +169,9 @@ If you find \|*φ*\| > 90° in an exercise with a passive load, check your calcu
 <div class="riquadro lab" markdown="1">
 <p class="tit">Try it in the lab</p>
 
-Open the web app [Laboratorio delle impedenze](/education/TEEA/4MAT/laboratorio/laboratorio-impedenze/) *(in Italian)* and choose the menu **Impedenza da tensione e corrente**.
+Open the web app [Laboratorio delle impedenze](/education/TEEA/4MAT/laboratorio/laboratorio-impedenze/) *(in Italian)* and choose the menu **Impedenza da tensione e corrente**. In the **Modulo** field you enter the peak value: *V*<sub>m</sub> for the voltage, *I*<sub>m</sub> for the current.
 
-- Enter the values of the first example: voltage **modulo 100 V, fase 10°**; current **modulo 2 A, fase 55°**. Check that the result is Z̄ = 50 Ω ∠ −45° and read the calculation steps and the type of load.
+- Enter the values of the first example: voltage **Modulo 100 V, Fase 10°**; current **Modulo 2 A, Fase 55°**. Check that the result is Z̄ = 50 Ω ∠ −45° and read the calculation steps and the type of load.
 - Press the **Esempi pronti** buttons one after the other (in phase, lagging by 30° and by 90°, leading by 45° and by 90°) and each time compare the angle of Z̄ with the table of the five cases.
 - In the small plane on the right **drag the tip of Z̄**: the voltage stays fixed and the current changes. The angle snaps to multiples of 15°. Try moving Z̄ into the shaded region: the lab warns you that this is impossible with R, L and C.
 - Use this menu to check **exercises 1–4** of the exercise sheet. In exercise 4 enter the current you calculated and check that Z̄ is 120 Ω ∠ 60°; alternatively drag Z̄ until the angle snaps to 60° and the magnitude reaches 120 Ω.
@@ -180,7 +188,7 @@ Open the web app [Laboratorio delle impedenze](/education/TEEA/4MAT/laboratorio/
 <summary>Answers</summary>
 
 - **1.** \|*Z*\| = 50 V / 5 A = 10 Ω and *φ* = 0° − 90° = −90°, so **Z̄ = 10 Ω ∠ −90°**: a **purely capacitive** load, current leading by 90°.
-- **2.** \|*I*\| = 230 V / 46 Ω = 5 A and *φ*<sub>I</sub> = 0° − (−60°) = +60°, so **Ī = 5 A ∠ 60°**, **leading** by 60°.
+- **2.** *I*<sub>m</sub> = 230 V / 46 Ω = 5 A and *φ*<sub>I</sub> = 0° − (−60°) = +60°, so **Ī = 5 A ∠ 60°**, **leading** by 60°.
 - **3.** That there is a sign mistake: a resistor with an inductor is a **resistive-inductive** load, so *φ* must be **positive**. They probably calculated *φ*<sub>I</sub> − *φ*<sub>V</sub>; with *φ*<sub>V</sub> − *φ*<sub>I</sub> they get *φ* = +30°.
 </details>
 </div>
@@ -244,13 +252,13 @@ So writing "Z̄<sub>L</sub> = 62.8 Ω" is incomplete: the angle is missing. The 
 - *X*<sub>L</sub> is a **straight line through the origin**: it is zero in DC and keeps increasing.
 - *X*<sub>C</sub> is a **hyperbola**: it is huge at low frequencies and approaches zero at high frequencies.
 
-There is a frequency, *f*<sub>0</sub>, at which *X*<sub>L</sub> and *X*<sub>C</sub> are equal: it is the **resonant frequency**, which will be needed for series circuits.
+There is a frequency, *f*<sub>0</sub>, at which *X*<sub>L</sub> and *X*<sub>C</sub> are equal: it is the **resonant frequency**, which will be needed for circuits with both L and C.
 
-**Example 1.** A *L* = 200 mH inductor is connected to the mains, 230 V and 50 Hz.
+**Example 1.** A *L* = 200 mH inductor is supplied with V̄ = 230 V ∠ 0° at *f* = 50 Hz.
 
 - **reactance:** *X*<sub>L</sub> = 2π · 50 Hz · 0.2 H ≈ **62.8 Ω**
 - **impedance:** **Z̄<sub>L</sub> = 62.8 Ω ∠ 90°**
-- **current** (Ohm's law, with V̄ = 230 V ∠ 0°): \|*I*\| = 230 V / 62.8 Ω ≈ 3.66 A and *φ*<sub>I</sub> = 0° − 90° = −90°, so **Ī ≈ 3.66 A ∠ −90°**
+- **current** (Ohm's law): *I*<sub>m</sub> = 230 V / 62.8 Ω ≈ 3.66 A and *φ*<sub>I</sub> = 0° − 90° = −90°, so **Ī ≈ 3.66 A ∠ −90°**
 - **at 100 Hz:** *X*<sub>L</sub> ≈ 125.7 Ω, twice as much
 
 **Example 2.** A *C* = 47 µF capacitor at 50 Hz.
@@ -300,25 +308,48 @@ In the [Laboratorio delle impedenze](/education/TEEA/4MAT/laboratorio/laboratori
 </details>
 </div>
 
-## Series circuits: the impedance triangle
+<div class="nuova-pagina"></div>
 
-### The series rule
+## Part A — Series circuits
 
-In series all components carry the **same current** Ī. Their impedances add **as phasors**, that is placing them **tip to tail**: Z̄ = Z̄<sub>R</sub> + Z̄<sub>L</sub> + Z̄<sub>C</sub>.
+<div class="riquadro regole" markdown="1">
+<p class="tit">The series rule</p>
 
-Resistance is horizontal and reactances are vertical, so the sum forms a right triangle, the **impedance triangle**: the legs are *R* and the total reactance *X*, the hypotenuse is Z̄.
+- The components are one after the other: **the same current** Ī flows through all of them.
+- **The impedances** add up as phasors, that is tip to tail: this gives the **impedance triangle**.
+- The current is then found from Z̄ with Ohm's law.
+</div>
+
+### The total reactance *X*
+
+The resistance is a **horizontal** phasor, the reactances are **vertical** phasors. First of all, add up the vertical arrows: the result is called **total reactance** *X*.
+
+- *X*<sub>L</sub> points **upwards**: it enters the sum with a **+** sign.
+- *X*<sub>C</sub> points **downwards**: it enters the sum with a **−** sign.
+
+| Series circuit | Vertical arrows | Total reactance *X* | Sign of *X* | Angle *φ* |
+|---|---|---|---|---|
+| **RL** | only *X*<sub>L</sub>, upwards | *X* = *X*<sub>L</sub> | positive | between 0° and +90° |
+| **RC** | only *X*<sub>C</sub>, downwards | *X* = −*X*<sub>C</sub> | negative | between −90° and 0° |
+| **RLC** | *X*<sub>L</sub> up and *X*<sub>C</sub> down | *X* = *X*<sub>L</sub> − *X*<sub>C</sub> | + if *X*<sub>L</sub> > *X*<sub>C</sub><br>− if *X*<sub>L</sub> < *X*<sub>C</sub><br>0 if they are equal | same sign as *X* |
+
+For example, with *X*<sub>L</sub> = 20 Ω and *X*<sub>C</sub> = 70 Ω: *X* = 20 Ω − 70 Ω = −50 Ω. The minus sign says that the capacitor arrow is longer: the capacitor prevails.
+
+### The impedance triangle
+
+The horizontal arrow *R* and the vertical arrow *X*, placed tip to tail, form a right triangle, the **impedance triangle**: the legs are *R* and *X*, the hypotenuse is Z̄.
 
 ![Impedance triangle: R horizontal, X_L upwards, X_C downwards, Z̄ is the hypotenuse and φ the angle between R and Z̄](img/triangolo-impedenza.svg)
 
 > **Magnitude (Pythagoras):** \|*Z*\| = √(*R*² + *X*²)
 >
-> **Angle:** *φ* = arctan(*X* / *R*)
->
-> **Total reactance:** *X* = *X*<sub>L</sub> (RL)  ·  *X* = −*X*<sub>C</sub> (RC)  ·  *X* = *X*<sub>L</sub> − *X*<sub>C</sub> (RLC)
+> **Angle:** *φ* = tan⁻¹(*X* / *R*)
+
+When calculating *φ*, use *X* **with its sign**: if *X* is negative the calculator gives a negative angle, and that is correct, because the circuit is capacitive.
 
 **Watch out: magnitudes do not add up.** A 60 Ω resistor in series with an 80 Ω reactance does not give 140 Ω, but 100 Ω. Magnitudes add up only when the phasors have the same angle, as with several resistors in series.
 
-The same is true for **voltages**: multiplying each side of the triangle by \|*I*\| gives the voltage triangle, with *V*<sub>R</sub> = *R* · \|*I*\| and *V*<sub>L</sub> = *X*<sub>L</sub> · \|*I*\|. If you measure the voltages across the single components with a voltmeter, their sum is **larger** than the total voltage: it must be done with Pythagoras.
+The same is true for **voltages**: multiplying each side of the triangle by *I*<sub>m</sub> gives the voltage triangle, with *V*<sub>R</sub> = *R* · *I*<sub>m</sub> and *V*<sub>L</sub> = *X*<sub>L</sub> · *I*<sub>m</sub>. If you measure the peak voltages across the single components with the oscilloscope, their sum is **larger** than *V*<sub>m</sub>: it must be done with Pythagoras.
 
 ### RL series circuit
 
@@ -326,44 +357,44 @@ The same is true for **voltages**: multiplying each side of the triangle by \|*I
 
 **Example.** *R* = 60 Ω and *L* = 127.3 mH in series, at the frequency *f* = 100 Hz.
 
-- **reactance:** *X*<sub>L</sub> = 2π · 100 Hz · 0.1273 H ≈ **80 Ω**
+- **total reactance:** *X* = *X*<sub>L</sub> = 2π · 100 Hz · 0.1273 H ≈ **80 Ω**
 - **magnitude:** \|*Z*\| = √(60² + 80²) = **100 Ω**
-- **angle:** *φ* = arctan(80 / 60) ≈ **53.1°**
+- **angle:** *φ* = tan⁻¹(80 / 60) ≈ **53.1°**
 - **impedance:** **Z̄ = 100 Ω ∠ 53.1°**, a **resistive-inductive** load
-- **with \|*V*\| = 50 V:** \|*I*\| = 50 V / 100 Ω = 0.5 A, lagging by 53.1°. Across the components there are *V*<sub>R</sub> = 30 V and *V*<sub>L</sub> = 40 V: 30 + 40 = 70 V, but √(30² + 40²) = 50 V, as it should be.
+- **with *V*<sub>m</sub> = 50 V:** *I*<sub>m</sub> = 50 V / 100 Ω = 0.5 A, lagging by 53.1°. Across the components there are *V*<sub>R</sub> = 30 V and *V*<sub>L</sub> = 40 V: 30 + 40 = 70 V, but √(30² + 40²) = 50 V, as it should be.
 
 ### RC series circuit
 
 ![RC series circuit between terminals A and B](img/serie-RC.svg)
 
-The phasor of *X*<sub>C</sub> points downwards, so the total reactance is negative, *X* = −*X*<sub>C</sub>, and the angle comes out negative.
-
 **Example.** *R* = 30 Ω in series with a capacitor with *X*<sub>C</sub> = 40 Ω (for example *C* = 79.6 µF at 50 Hz).
 
-- **total reactance:** *X* = −40 Ω
-- **magnitude:** \|*Z*\| = √(30² + 40²) = **50 Ω**
-- **angle:** *φ* = arctan(−40 / 30) ≈ **−53.1°**
+- **total reactance:** *X* = −*X*<sub>C</sub> = **−40 Ω** (the *X*<sub>C</sub> arrow points downwards)
+- **magnitude:** \|*Z*\| = √(30² + 40²) = **50 Ω** (squaring removes the minus sign)
+- **angle:** *φ* = tan⁻¹(−40 / 30) ≈ **−53.1°**
 - **impedance:** **Z̄ = 50 Ω ∠ −53.1°**, a **resistive-capacitive** load: the current leads by 53.1°
 
 ### RLC series circuit
 
 ![RLC series circuit between terminals A and B](img/serie-RLC.svg)
 
-*X*<sub>L</sub> points upwards and *X*<sub>C</sub> downwards: the two reactances **subtract**, *X* = *X*<sub>L</sub> − *X*<sub>C</sub>. The sign of *X* decides the type of load:
+Both reactances are there: *X* = *X*<sub>L</sub> − *X*<sub>C</sub>. The **sign of *X*** decides the type of load:
 
 - *X* > 0: the inductor prevails, the circuit is **resistive-inductive**;
 - *X* < 0: the capacitor prevails, the circuit is **resistive-capacitive**;
 - *X* = 0: the reactances cancel out and the circuit is **resistive** (this is resonance, in the next paragraph).
 
+So in series the **larger** reactance prevails.
+
 **Example.** *R* = 50 Ω, *X*<sub>L</sub> = 20 Ω and *X*<sub>C</sub> = 70 Ω in series.
 
 - **total reactance:** *X* = 20 Ω − 70 Ω = **−50 Ω**: the capacitor prevails
 - **magnitude:** \|*Z*\| = √(50² + 50²) ≈ **70.7 Ω**
-- **angle:** *φ* = arctan(−50 / 50) = **−45°**
+- **angle:** *φ* = tan⁻¹(−50 / 50) = **−45°**
 - **impedance:** **Z̄ ≈ 70.7 Ω ∠ −45°**, a **resistive-capacitive** load
-- **with 230 V:** \|*I*\| = 230 V / 70.7 Ω ≈ 3.25 A, leading by 45°
+- **with *V*<sub>m</sub> = 230 V:** *I*<sub>m</sub> = 230 V / 70.7 Ω ≈ 3.25 A, leading by 45°
 
-### Resonance
+### Series resonance
 
 *X*<sub>L</sub> increases with frequency and *X*<sub>C</sub> decreases, so there is a frequency at which they are equal: it is the crossing point *f*<sub>0</sub> in the reactance graph. Setting 2π*fL* = 1 / (2π*fC*) gives:
 
@@ -372,16 +403,16 @@ The phasor of *X*<sub>C</sub> points downwards, so the total reactance is negati
 At the resonant frequency, in an RLC series circuit:
 
 - the total reactance is zero, *X* = 0, and the impedance is just the resistance: **Z̄ = *R* ∠ 0°**;
-- \|*Z*\| is **as small as possible**, so the current is **as large as possible**, \|*I*\| = \|*V*\| / *R*;
+- \|*Z*\| is **as small as possible**, so the current is **as large as possible**, *I*<sub>m</sub> = *V*<sub>m</sub> / *R*;
 - the current is **in phase** with the voltage.
 
 **Below** *f*<sub>0</sub> the capacitor prevails and the circuit is resistive-capacitive; **above** *f*<sub>0</sub> the inductor prevails and the circuit is resistive-inductive. This is how a circuit "picks" a frequency, for example when a radio tunes in to a station.
 
-**Example.** *R* = 10 Ω, *L* = 40 mH and *C* = 4.7 µF in series, supplied with 10 V.
+**Example.** *R* = 10 Ω, *L* = 40 mH and *C* = 4.7 µF in series, supplied with *V*<sub>m</sub> = 10 V.
 
 - **resonance:** *f*<sub>0</sub> = 1 / (2π · √(0.04 H · 4.7 · 10<sup>−6</sup> F)) ≈ **367 Hz**
-- **at *f*<sub>0</sub>:** Z̄ = 10 Ω ∠ 0° and \|*I*\| = 10 V / 10 Ω = **1 A**, in phase
-- **at 1 kHz:** *X*<sub>L</sub> ≈ 251.3 Ω and *X*<sub>C</sub> ≈ 33.9 Ω, so *X* ≈ 217.5 Ω, \|*Z*\| ≈ 217.7 Ω and *φ* ≈ 87.4°: the circuit is almost purely inductive and the current drops to about 46 mA
+- **at *f*<sub>0</sub>:** Z̄ = 10 Ω ∠ 0° and *I*<sub>m</sub> = 10 V / 10 Ω = **1 A**, in phase
+- **at 1 kHz:** *X*<sub>L</sub> ≈ 251.3 Ω and *X*<sub>C</sub> ≈ 33.9 Ω, so *X* ≈ 217.5 Ω, \|*Z*\| ≈ 217.7 Ω and *φ* = tan⁻¹(217.5 / 10) ≈ 87.4°: the circuit is almost purely inductive and the current drops to about 46 mA
 
 <div class="riquadro lab" markdown="1">
 <p class="tit">Try it in the lab</p>
@@ -399,39 +430,63 @@ In the web app [Corrente alternata](/education/TEEA/4MAT/laboratorio/ca/) *(in I
 <p class="tit">Got it?</p>
 
 - **1.** In an RL series circuit *R* = 30 Ω and *X*<sub>L</sub> = 40 Ω. What are \|*Z*\| and *φ*?
-- **2.** In an RL series circuit the voltmeter reads 6 V across the resistor and 8 V across the inductor. What is the voltage across the whole series?
-- **3.** An RLC series circuit has *R* = 20 Ω and *X*<sub>L</sub> = *X*<sub>C</sub> = 100 Ω and is supplied with 100 V. What is the current? How is it shifted?
+- **2.** In an RL series circuit the oscilloscope shows a peak of 6 V across the resistor and 8 V across the inductor. What is *V*<sub>m</sub> across the whole series?
+- **3.** An RLC series circuit has *R* = 20 Ω and *X*<sub>L</sub> = *X*<sub>C</sub> = 100 Ω and is supplied with *V*<sub>m</sub> = 100 V. What is *I*<sub>m</sub>? How is the current shifted?
 
 <details markdown="1">
 <summary>Answers</summary>
 
-- **1.** \|*Z*\| = √(30² + 40²) = **50 Ω** and *φ* = arctan(40 / 30) ≈ **53.1°**.
+- **1.** \|*Z*\| = √(30² + 40²) = **50 Ω** and *φ* = tan⁻¹(40 / 30) ≈ **53.1°**.
 - **2.** **10 V**, not 14 V: the two voltages are 90° apart and add up with Pythagoras, √(6² + 8²) = 10 V.
-- **3.** The reactances cancel out: the circuit is at resonance and Z̄ = 20 Ω ∠ 0°. The current is **5 A, in phase** with the voltage.
+- **3.** *X* = 100 − 100 = 0: the circuit is at resonance and Z̄ = 20 Ω ∠ 0°. The current is **5 A, in phase** with the voltage.
 </details>
 </div>
 
-## Parallel circuits: the current triangle
+<div class="nuova-pagina"></div>
 
-### The parallel rule
+## Part B — Parallel circuits
 
-In parallel all branches have the **same voltage** V̄ across them, which is taken as the reference at 0°. Each branch draws its own current, calculated with Ohm's law, and shifts it in its own way:
+<div class="riquadro regole" markdown="1">
+<p class="tit">The parallel rule</p>
 
-- in the **resistor** Ī<sub>R</sub> = \|*V*\| / *R*, **in phase** with the voltage (0°);
-- in the **inductor** Ī<sub>L</sub> = \|*V*\| / *X*<sub>L</sub>, **lagging by 90°** (−90°);
-- in the **capacitor** Ī<sub>C</sub> = \|*V*\| / *X*<sub>C</sub>, **leading by 90°** (+90°).
+- The components are connected to the same two terminals: they have **the same voltage** V̄ across them.
+- **The branch currents** add up as phasors, that is tip to tail: this gives the **current triangle**.
+- The impedances are **not** placed tip to tail: Z̄ is found at the end, from the total current, with Ohm's law.
+</div>
 
-The total current is the **sum of the branch currents**, done with phasors tip to tail. Again a right triangle is formed, the **current triangle**: the legs are *I*<sub>R</sub> and the reactive current, the hypotenuse is Ī. The impedance is then found from the total current with Ohm's law.
+### The branch currents
+
+The voltage is the same for all branches, so it is taken as the reference: V̄ = *V*<sub>m</sub> ∠ 0°. Each branch draws its own current, calculated with Ohm's law, and shifts it in its own way:
+
+| Branch | Magnitude of the current | Angle | The current is… | Direction of the arrow |
+|---|---|---|---|---|
+| **resistor** | *I*<sub>R</sub> = *V*<sub>m</sub> / *R* | 0° | in phase with the voltage | horizontal, to the right |
+| **inductor** | *I*<sub>L</sub> = *V*<sub>m</sub> / *X*<sub>L</sub> | −90° | lagging by 90° | vertical, **downwards** |
+| **capacitor** | *I*<sub>C</sub> = *V*<sub>m</sub> / *X*<sub>C</sub> | +90° | leading by 90° | vertical, **upwards** |
+
+Watch the direction: in parallel the **inductor** current points **down** and the **capacitor** current points **up**, the opposite of the reactances in the series triangle. The vertical currents add up with their sign: the **reactive current** is *I*<sub>C</sub> − *I*<sub>L</sub>.
+
+| Parallel circuit | Reactive current *I*<sub>C</sub> − *I*<sub>L</sub> | Current angle *φ*<sub>I</sub> | Impedance angle *φ* = −*φ*<sub>I</sub> |
+|---|---|---|---|
+| **RL** | −*I*<sub>L</sub> (negative) | negative | positive: resistive-inductive |
+| **RC** | +*I*<sub>C</sub> (positive) | positive | negative: resistive-capacitive |
+| **RLC** | *I*<sub>C</sub> − *I*<sub>L</sub> | same sign as *I*<sub>C</sub> − *I*<sub>L</sub> | opposite sign |
+
+### The current triangle
+
+The horizontal arrow *I*<sub>R</sub> and the vertical reactive current, placed tip to tail, form a right triangle, the **current triangle**: the hypotenuse is the total current Ī.
 
 ![Current triangle: Ī_R in phase with V̄, Ī_L downwards or Ī_C upwards, Ī is the hypotenuse and φ_I its angle](img/triangolo-correnti.svg)
 
-> **Total current:** \|*I*\| = √(*I*<sub>R</sub>² + (*I*<sub>C</sub> − *I*<sub>L</sub>)²)  (without C set *I*<sub>C</sub> = 0, without L *I*<sub>L</sub> = 0)
+> **Total current (Pythagoras):** *I*<sub>m</sub> = √(*I*<sub>R</sub>² + (*I*<sub>C</sub> − *I*<sub>L</sub>)²)
 >
-> **Current angle:** *φ*<sub>I</sub> = arctan((*I*<sub>C</sub> − *I*<sub>L</sub>) / *I*<sub>R</sub>)
+> **Current angle:** *φ*<sub>I</sub> = tan⁻¹((*I*<sub>C</sub> − *I*<sub>L</sub>) / *I*<sub>R</sub>)
 >
-> **Impedance:** \|*Z*\| = \|*V*\| / \|*I*\|  and  *φ* = *φ*<sub>V</sub> − *φ*<sub>I</sub> = −*φ*<sub>I</sub>
+> **Impedance (Ohm's law):** \|*Z*\| = *V*<sub>m</sub> / *I*<sub>m</sub>  and  *φ* = *φ*<sub>V</sub> − *φ*<sub>I</sub> = 0° − *φ*<sub>I</sub> = −*φ*<sub>I</sub>
 
-**Watch out: in parallel impedances are not placed tip to tail.** Currents add up, not impedances. This is why the impedance of a parallel circuit is **smaller** than that of each branch: every extra branch gives the current one more path.
+Without a capacitor set *I*<sub>C</sub> = 0, without an inductor *I*<sub>L</sub> = 0.
+
+**Watch out: the impedance of a parallel circuit is smaller than that of each branch.** Every extra branch gives the current one more path, so the total current increases and \|*Z*\| = *V*<sub>m</sub> / *I*<sub>m</sub> decreases.
 
 ### RL parallel circuit
 
@@ -440,7 +495,8 @@ The total current is the **sum of the branch currents**, done with phasors tip t
 **Example.** *R* = 60 Ω and an inductor with *X*<sub>L</sub> = 80 Ω in parallel, supplied with V̄ = 240 V ∠ 0°.
 
 - **branch currents:** *I*<sub>R</sub> = 240 V / 60 Ω = **4 A** (at 0°) and *I*<sub>L</sub> = 240 V / 80 Ω = **3 A** (at −90°)
-- **total current:** \|*I*\| = √(4² + 3²) = **5 A** and *φ*<sub>I</sub> = arctan(−3 / 4) ≈ **−36.9°**
+- **reactive current:** *I*<sub>C</sub> − *I*<sub>L</sub> = 0 − 3 A = **−3 A**
+- **total current:** *I*<sub>m</sub> = √(4² + 3²) = **5 A** and *φ*<sub>I</sub> = tan⁻¹(−3 / 4) ≈ **−36.9°**
 - **impedance:** \|*Z*\| = 240 V / 5 A = **48 Ω** and *φ* = 0° − (−36.9°) = **+36.9°**, so **Z̄ = 48 Ω ∠ 36.9°**, a **resistive-inductive** load
 
 48 Ω is less than both 60 Ω and 80 Ω, as it must be in parallel.
@@ -452,7 +508,8 @@ The total current is the **sum of the branch currents**, done with phasors tip t
 **Example.** *R* = 50 Ω and a capacitor with *X*<sub>C</sub> = 20 Ω in parallel, supplied with V̄ = 100 V ∠ 0°.
 
 - **branch currents:** *I*<sub>R</sub> = 100 V / 50 Ω = **2 A** (at 0°) and *I*<sub>C</sub> = 100 V / 20 Ω = **5 A** (at +90°)
-- **total current:** \|*I*\| = √(2² + 5²) ≈ **5.39 A** and *φ*<sub>I</sub> = arctan(5 / 2) ≈ **68.2°**
+- **reactive current:** *I*<sub>C</sub> − *I*<sub>L</sub> = 5 A − 0 = **+5 A**
+- **total current:** *I*<sub>m</sub> = √(2² + 5²) ≈ **5.39 A** and *φ*<sub>I</sub> = tan⁻¹(5 / 2) ≈ **68.2°**
 - **impedance:** \|*Z*\| = 100 V / 5.39 A ≈ **18.6 Ω** and *φ* ≈ **−68.2°**, so **Z̄ ≈ 18.6 Ω ∠ −68.2°**, a **resistive-capacitive** load
 
 ### RLC parallel circuit
@@ -461,11 +518,14 @@ The total current is the **sum of the branch currents**, done with phasors tip t
 
 **Example.** *R* = 100 Ω, *X*<sub>L</sub> = 50 Ω and *X*<sub>C</sub> = 25 Ω in parallel, with V̄ = 100 V ∠ 0°.
 
-- **branch currents:** *I*<sub>R</sub> = 1 A, *I*<sub>L</sub> = 2 A, *I*<sub>C</sub> = 4 A, so *I*<sub>C</sub> − *I*<sub>L</sub> = 2 A: the capacitor prevails
-- **total current:** \|*I*\| = √(1² + 2²) ≈ **2.24 A** and *φ*<sub>I</sub> = arctan(2 / 1) ≈ **63.4°**
+- **branch currents:** *I*<sub>R</sub> = 1 A, *I*<sub>L</sub> = 2 A, *I*<sub>C</sub> = 4 A
+- **reactive current:** *I*<sub>C</sub> − *I*<sub>L</sub> = 4 A − 2 A = **+2 A**: the capacitor prevails
+- **total current:** *I*<sub>m</sub> = √(1² + 2²) ≈ **2.24 A** and *φ*<sub>I</sub> = tan⁻¹(2 / 1) ≈ **63.4°**
 - **impedance:** \|*Z*\| = 100 V / 2.24 A ≈ **44.7 Ω** and *φ* ≈ **−63.4°**: a **resistive-capacitive** load
 
-When *X*<sub>L</sub> = *X*<sub>C</sub> the currents of L and C are equal and opposite and cancel out: the total current is just *I*<sub>R</sub>, the smallest possible, and the impedance is *R*, the largest possible. This is **parallel resonance**, at the same frequency *f*<sub>0</sub> = 1 / (2π√(*LC*)) as in series, but with the opposite effect.
+### Parallel resonance
+
+When *X*<sub>L</sub> = *X*<sub>C</sub> the currents of L and C are equal and opposite and cancel out: the total current is just *I*<sub>R</sub>, the smallest possible, and the impedance is *R*, the largest possible. This happens at the same frequency *f*<sub>0</sub> = 1 / (2π√(*LC*)) as in series, but with the opposite effect.
 
 <div class="riquadro lab" markdown="1">
 <p class="tit">Try it in the lab</p>
@@ -481,26 +541,39 @@ In the [Laboratorio delle impedenze](/education/TEEA/4MAT/laboratorio/laboratori
 <div class="riquadro domande" markdown="1">
 <p class="tit">Got it?</p>
 
-- **1.** A 30 Ω resistor and an inductor with *X*<sub>L</sub> = 40 Ω are in parallel at 120 V. Calculate the branch currents, the total current and Z̄.
-- **2.** Two parallel branches draw 3 A and 4 A. Why is the total current not 7 A?
+- **1.** A 30 Ω resistor and an inductor with *X*<sub>L</sub> = 40 Ω are in parallel, with V̄ = 120 V ∠ 0°. Calculate the branch currents, the total current and Z̄.
+- **2.** Two parallel branches draw 3 A and 4 A (peak values). Why is the total current not 7 A?
 - **3.** In an RLC parallel circuit *X*<sub>L</sub> = 20 Ω and *X*<sub>C</sub> = 80 Ω. Is the circuit resistive-inductive or resistive-capacitive? And if they were in series?
 
 <details markdown="1">
 <summary>Answers</summary>
 
-- **1.** *I*<sub>R</sub> = 4 A and *I*<sub>L</sub> = 3 A; \|*I*\| = 5 A with *φ*<sub>I</sub> ≈ −36.9°; **Z̄ = 24 Ω ∠ 36.9°**.
+- **1.** *I*<sub>R</sub> = 4 A and *I*<sub>L</sub> = 3 A; *I*<sub>m</sub> = 5 A with *φ*<sub>I</sub> = tan⁻¹(−3 / 4) ≈ −36.9°; **Z̄ = 24 Ω ∠ 36.9°**.
 - **2.** Because the two currents are shifted: they add up as phasors. If they were 90° apart the sum would be √(3² + 4²) = 5 A; you get 7 A only if they are in phase, for example with two resistors.
 - **3.** In parallel the smaller reactance prevails, that is the inductor: **resistive-inductive**. In series the larger one prevails, that is the capacitor: **resistive-capacitive**.
 </details>
 </div>
 
+## Series and parallel compared
+
+| | **Series** | **Parallel** |
+|---|---|---|
+| **What is the same for all** | the current Ī | the voltage V̄ |
+| **What adds up, tip to tail** | the impedances (and the voltages) | the branch currents |
+| **The triangle** | impedance triangle: *R*, *X*, Z̄ | current triangle: *I*<sub>R</sub>, *I*<sub>C</sub> − *I*<sub>L</sub>, Ī |
+| **Arrow of L** | *X*<sub>L</sub> upwards | *I*<sub>L</sub> downwards |
+| **Arrow of C** | *X*<sub>C</sub> downwards | *I*<sub>C</sub> upwards |
+| **How to find Z̄** | straight away: \|*Z*\| = √(*R*² + *X*²), *φ* = tan⁻¹(*X* / *R*) | at the end: \|*Z*\| = *V*<sub>m</sub> / *I*<sub>m</sub>, *φ* = −*φ*<sub>I</sub> |
+| **Between L and C, the winner is** | the larger reactance | the smaller reactance |
+| **At resonance** | \|*Z*\| = *R* minimum, maximum current | \|*Z*\| = *R* maximum, minimum current |
+
 ## Summary
 
-- The impedance **Z̄ = \|*Z*\| ∠ *φ*** describes an AC load: the magnitude \|*Z*\| = \|*V*\| / \|*I*\| tells how much it limits the current, the angle *φ* = *φ*<sub>V</sub> − *φ*<sub>I</sub> by how much it shifts it.
+- The impedance **Z̄ = \|*Z*\| ∠ *φ*** describes an AC load: the magnitude \|*Z*\| = *V*<sub>m</sub> / *I*<sub>m</sub> tells how much it limits the current, the angle *φ* = *φ*<sub>V</sub> − *φ*<sub>I</sub> by how much it shifts it.
 - *φ* > 0: inductive load, current lagging. *φ* < 0: capacitive load, current leading. With R, L and C \|*φ*\| does not exceed 90°.
 - Resistor *R* ∠ 0°; inductor *X*<sub>L</sub> ∠ +90°, with *X*<sub>L</sub> = 2π*fL* increasing with *f*; capacitor *X*<sub>C</sub> ∠ −90°, with *X*<sub>C</sub> = 1 / (2π*fC*) decreasing with *f*.
-- **In series** impedances add tip to tail: impedance triangle, \|*Z*\| = √(*R*² + *X*²) and *φ* = arctan(*X* / *R*). At resonance *X*<sub>L</sub> = *X*<sub>C</sub> and the current is at its maximum.
-- **In parallel** the branch currents add up: current triangle, then Z̄ is found with Ohm's law.
+- **In series** impedances add tip to tail: total reactance *X* = *X*<sub>L</sub> − *X*<sub>C</sub>, impedance triangle, \|*Z*\| = √(*R*² + *X*²) and *φ* = tan⁻¹(*X* / *R*). At resonance *X* = 0 and the current is at its maximum.
+- **In parallel** the branch currents add up: current triangle, then Z̄ is found with Ohm's law. At resonance the current is at its minimum.
 
 <!-- PDF:FINE -->
 

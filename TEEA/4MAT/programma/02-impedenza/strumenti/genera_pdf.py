@@ -84,6 +84,8 @@ p:has(+ blockquote), p:has(+ p > img), p:has(+ table), p:has(+ ul) { break-after
 .riquadro .tit { font-weight: bold; text-transform: uppercase; letter-spacing: .04em; font-size: 9.5pt;
                  margin: 2px 0 4px; }
 details summary { font-weight: bold; color: #e4366f; list-style: none; }
+/* <div class="nuova-pagina"></div>: nel PDF la parte che segue (serie, parallelo) parte su una pagina nuova */
+.nuova-pagina { break-before: page; }
 details summary::-webkit-details-marker { display: none; }
 """
 

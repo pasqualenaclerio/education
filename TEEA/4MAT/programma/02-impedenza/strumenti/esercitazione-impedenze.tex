@@ -1,0 +1,204 @@
+% Esercitazione TEEA 4MAT — Argomento 2: impedenze e fasori (13 esercizi)
+% Per rigenerare il PDF (dalla cartella strumenti, due volte per il numero di pagine):
+%   pdflatex -output-directory=../../../materiali -jobname=esercitazione-impedenze-4MAT esercitazione-impedenze.tex
+\input{stile-impedenze}
+
+\newcommand{\riga}[1][32mm]{\underline{\hspace{#1}}}
+% riquadro per disegnare i fasori, con gli assi tratteggiati
+\newcommand{\fasori}{\begin{tikzpicture}
+  \draw[black!45, line width=0.4pt] (0,0) rectangle (62mm,44mm);
+  \draw[black!35, dashed, line width=0.3pt] (4mm,22mm) -- (58mm,22mm);
+  \draw[black!35, dashed, line width=0.3pt] (31mm,3mm) -- (31mm,41mm);
+\end{tikzpicture}}
+% riquadro dei fasori a sinistra, righe delle risposte a destra
+\newcommand{\risposte}[1]{\par\vspace{1mm}%
+  \begin{minipage}[t]{66mm}\vspace{0pt}\fasori\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-70mm}\vspace{1mm}\renewcommand{\arraystretch}{2.15}%
+  \begin{tabular}{@{}l@{}}#1\end{tabular}\end{minipage}\par}
+\newcommand{\controlla}[1]{\par\vspace{1.5mm}{\scriptsize\textcolor{tipo}{\textbf{Controlla con il Laboratorio delle impedenze:}} #1}\par}
+\newcommand{\schema}[1]{\par\vspace{1mm}{\centering #1\par}\vspace{1mm}}
+% ogni esercizio resta intero sulla stessa pagina
+\newenvironment{esercizio}[2]
+  {\par\noindent\begin{minipage}{\linewidth}\textbf{Esercizio #1.} \textbf{#2}\par}
+  {\end{minipage}\par\vspace{6mm}}
+\newcommand{\scelta}[2]{\fbox{\rule{0pt}{1.3ex}\hspace{1.3ex}}\hspace{1.5mm}#1\qquad \fbox{\rule{0pt}{1.3ex}\hspace{1.3ex}}\hspace{1.5mm}#2}
+
+\begin{document}
+
+\intestazione{ESERCITAZIONE DI TEEA}
+
+\titolo{Impedenze e fasori}{Esercizi da risolvere con i fasori: moduli, angoli, teorema di Pitagora e il tasto tan$^{-1}$
+della calcolatrice (senza numeri complessi). I moduli dei fasori sono \textbf{valori massimi}: $\VM$ per la tensione,
+$\IM$ per la corrente. In ogni esercizio disegna i fasori nel riquadro, in scala, e scrivi quanto vale un quadretto.
+Alla fine controlla i risultati con il \textbf{Laboratorio delle impedenze}, usando le impostazioni indicate in fondo
+all'esercizio.\par\vspace{1mm}
+\textbf{Calcolatrice:} tan$^{-1}$ = SHIFT + tan, in gradi (DEG). In matematica tan$^{-1}$ si chiama arcotangente (arctan).\par
+Formule utili: \ \mbox{$|Z| = \VM/\IM$} \quad \mbox{$\varphi = \varphi_V - \varphi_I$} \quad \mbox{$X_L = 2\pi f L$} \quad \mbox{$X_C = 1/(2\pi f C)$}
+\quad \mbox{$|Z| = \sqrt{R^2 + X^2}$} \quad \mbox{$\varphi = \atan(X/R)$}}
+
+\textbf{COGNOME E NOME:} \riga[95mm] \hfill \textbf{CLASSE:} \riga[22mm]
+
+\tipo{Tipo 1 -- Impedenza da tensione e corrente}
+
+\begin{esercizio}{1}{Ai capi di un carico c'è la tensione $\bar V = 230\U{V}\ang{0}$ e lo attraversa la corrente
+$\bar I = 4{,}6\U{A}\ang{-30}$. Disegna i due fasori, calcola l'impedenza $\bar Z$ e indica il tipo di carico.}
+\risposte{%
+$|Z| = \VM / \IM =$ \riga[40mm]\\
+$\varphi = \varphi_V - \varphi_I =$ \riga[36mm]\\
+$\bar Z =$ \riga[22mm] $\angle$ \riga[18mm]\\
+Tipo di carico: \riga[38mm]\\}
+\controlla{menu \emph{Impedenza da tensione e corrente}; tensione Modulo $230\U{V}$, Fase $0^\circ$; corrente Modulo $4{,}6\U{A}$, Fase $-30^\circ$.}
+\end{esercizio}
+
+\begin{esercizio}{2}{Un carico è alimentato con $\bar V = 12\U{V}\ang{20}$ e assorbe $\bar I = 0{,}2\U{A}\ang{65}$.
+Disegna i fasori, calcola $\bar Z$ e indica se la corrente è in anticipo o in ritardo sulla tensione.}
+\risposte{%
+$|Z| =$ \riga[48mm]\\
+$\varphi =$ \riga[49mm]\\
+$\bar Z =$ \riga[22mm] $\angle$ \riga[18mm]\\
+La corrente è in \ \scelta{anticipo}{ritardo}\\
+Tipo di carico: \riga[38mm]\\}
+\controlla{menu \emph{Impedenza da tensione e corrente}; tensione Modulo $12\U{V}$, Fase $20^\circ$; corrente Modulo $0{,}2\U{A}$, Fase $65^\circ$.}
+\end{esercizio}
+
+\begin{esercizio}{3}{Per ciascuna coppia di fasori calcola $\bar Z$ e indica il tipo di carico:
+a) $\bar V = 50\U{V}\ang{90}$, $\bar I = 2\U{A}\ang{0}$; \ b) $\bar V = 10\U{V}\ang{-10}$, $\bar I = 50\U{mA}\ang{-10}$.}
+\risposte{%
+a) $\bar Z =$ \riga[22mm] $\angle$ \riga[18mm]\\
+\quad Tipo di carico: \riga[34mm]\\
+b) $\bar Z =$ \riga[22mm] $\angle$ \riga[18mm]\\
+\quad Tipo di carico: \riga[34mm]\\}
+\controlla{menu \emph{Impedenza da tensione e corrente}; inserisci una coppia di valori alla volta.}
+\end{esercizio}
+
+\begin{esercizio}{4}{Un carico con impedenza $\bar Z = 120\U{\Omega}\ang{60}$ è alimentato con $\bar V = 24\U{V}\ang{0}$.
+Calcola la corrente $\bar I$ (modulo e fase) e disegna i fasori di tensione e corrente.}
+\risposte{%
+$\IM = \VM / |Z| =$ \riga[40mm]\\
+$\varphi_I = \varphi_V - \varphi =$ \riga[36mm]\\
+$\bar I =$ \riga[22mm] $\angle$ \riga[18mm]\\}
+\controlla{menu \emph{Impedenza da tensione e corrente}; tensione Modulo $24\U{V}$, Fase $0^\circ$; scrivi la corrente che hai calcolato
+e controlla che $\bar Z$ valga $120\U{\Omega}\ang{60}$.}
+\end{esercizio}
+
+\tipo{Tipo 2 -- Reattanza di induttori e condensatori}
+
+\begin{esercizio}{5}{Un induttore ha $L = 100\U{mH}$. Calcola la reattanza $X_L$ a $f = 50\U{Hz}$ e a $f = 500\U{Hz}$,
+scrivi l'impedenza a $50\U{Hz}$ e disegnane il fasore. Che cosa succede alla reattanza se la frequenza diventa dieci
+volte più grande?}
+\risposte{%
+$X_L$ a $50\U{Hz} =$ \riga[36mm]\\
+$X_L$ a $500\U{Hz} =$ \riga[34mm]\\
+$\bar Z_L$ a $50\U{Hz} =$ \riga[18mm] $\angle$ \riga[14mm]\\
+Se $f$ diventa 10 volte più grande, $X_L$\\
+\riga[60mm]\\}
+\controlla{menu \emph{Impedenza dei componenti}, componente L; $L = 100\U{mH}$, poi cambia $f$.}
+\end{esercizio}
+
+\begin{esercizio}{6}{Un condensatore ha $C = 10\U{\mu F}$. Calcola la reattanza $X_C$ a $f = 50\U{Hz}$ e a
+$f = 1\U{kHz}$, scrivi l'impedenza a $50\U{Hz}$ e disegnane il fasore. Che cosa succede alla reattanza se la frequenza
+aumenta?}
+\risposte{%
+$X_C$ a $50\U{Hz} =$ \riga[36mm]\\
+$X_C$ a $1\U{kHz} =$ \riga[36mm]\\
+$\bar Z_C$ a $50\U{Hz} =$ \riga[18mm] $\angle$ \riga[14mm]\\
+Se $f$ aumenta, $X_C$ \riga[34mm]\\}
+\controlla{menu \emph{Impedenza dei componenti}, componente C; $C = 10\U{\mu F}$, poi cambia $f$.}
+\end{esercizio}
+
+\begin{esercizio}{7}{A quale frequenza un induttore da $L = 50\U{mH}$ ha una reattanza $X_L = 100\U{\Omega}$?
+E a quale frequenza un condensatore da $C = 2{,}2\U{\mu F}$ ha una reattanza $X_C = 100\U{\Omega}$?}
+\par\vspace{3mm}
+\renewcommand{\arraystretch}{2.15}
+\begin{tabular}{@{}l l@{}}
+$f = X_L / (2\pi L) =$ \riga[42mm] \qquad & $f = 1 / (2\pi C X_C) =$ \riga[38mm]\\
+\end{tabular}
+\controlla{menu \emph{Impedenza dei componenti}; componente L o C, scrivi la frequenza che hai calcolato e controlla
+che la reattanza valga $100\U{\Omega}$.}
+\end{esercizio}
+
+\tipo{Tipo 3 -- Circuiti in serie: il triangolo dell'impedenza}
+
+\begin{esercizio}{8}{Nel circuito RL serie la frequenza è $f = 100\U{Hz}$. Calcola $X_L$, disegna i fasori di $R$ e
+$X_L$ punta-coda e quello di $\bar Z$, poi calcola $|Z|$ e $\varphi$. Se ai capi A--B c'è una tensione con
+$\VM = 100\U{V}$, quanto vale $\IM$?}
+\schema{\serieDue{R}{L}{R = 30\,\Omega}{L = 63{,}7\,\mathrm{mH}}}
+\risposte{%
+$X_L = 2\pi f L =$ \riga[38mm]\\
+$|Z| = \sqrt{R^2 + X_L^2} =$ \riga[30mm]\\
+$\varphi = \atan(X_L / R) =$ \riga[28mm]\\
+$\bar Z =$ \riga[22mm] $\angle$ \riga[18mm]\\
+$\IM = \VM / |Z| =$ \riga[36mm]\\}
+\controlla{\emph{Impedenza dei componenti}, RL in serie; $f = 100\U{Hz}$, $R = 30\U{\Omega}$, $L = 63{,}7\U{mH}$.}
+\end{esercizio}
+
+\begin{esercizio}{9}{Nel circuito RC serie la frequenza è $f = 100\U{Hz}$. Calcola $X_C$ e la reattanza totale $X$,
+disegna il triangolo dell'impedenza, calcola $|Z|$ e $\varphi$ e indica se il circuito è ohmico-induttivo o
+ohmico-capacitivo.}
+\schema{\serieDue{R}{C}{R = 60\,\Omega}{C = 26{,}5\,\mu\mathrm{F}}}
+\risposte{%
+$X_C = 1 / (2\pi f C) =$ \riga[32mm]\\
+$X = -X_C =$ \riga[42mm]\\
+$|Z| = \sqrt{R^2 + X^2} =$ \riga[30mm]\\
+$\varphi = \atan(X / R) =$ \riga[30mm]\\
+$\bar Z =$ \riga[22mm] $\angle$ \riga[18mm]\\
+Il circuito è \riga[40mm]\\}
+\controlla{\emph{Impedenza dei componenti}, RC in serie; $f = 100\U{Hz}$, $R = 60\U{\Omega}$, $C = 26{,}5\U{\mu F}$.}
+\end{esercizio}
+
+\begin{esercizio}{10}{In un circuito RLC serie si ha $R = 40\U{\Omega}$, $X_L = 80\U{\Omega}$ e $X_C = 50\U{\Omega}$.
+Disegna punta-coda i fasori di $R$, $X_L$ e $X_C$ e quello di $\bar Z$; calcola la reattanza totale, $|Z|$ e
+$\varphi$. Con $\VM = 100\U{V}$ calcola $\IM$ e di' se la corrente è in anticipo o in ritardo sulla tensione.}
+\schema{\serieTre{R = 40\,\Omega}{X_L = 80\,\Omega}{X_C = 50\,\Omega}}
+\risposte{%
+$X = X_L - X_C =$ \riga[38mm]\\
+$|Z| =$ \riga[48mm]\\
+$\varphi = \atan(X / R) =$ \riga[30mm]\\
+$\IM =$ \riga[48mm]\\
+La corrente è in \ \scelta{anticipo}{ritardo}\\}
+\controlla{\emph{Impedenza dei componenti}, RLC in serie; $f = 50\U{Hz}$, $R = 40\U{\Omega}$,
+$L = 254{,}6\U{mH}$ ($X_L = 80\U{\Omega}$), $C = 63{,}7\U{\mu F}$ ($X_C = 50\U{\Omega}$).}
+\end{esercizio}
+
+\begin{esercizio}{11}{Un circuito RLC serie ha $R = 20\U{\Omega}$, $L = 10\U{mH}$ e $C = 10\U{\mu F}$.
+a) Calcola la frequenza di risonanza $f_0 = 1/(2\pi\sqrt{LC})$: quanto vale $\bar Z$ a questa frequenza?
+b) A $f = 1\U{kHz}$ calcola $X_L$, $X_C$, la reattanza totale $X$, $|Z|$ e $\varphi$ e disegna i fasori.}
+\schema{\serieTre{R = 20\,\Omega}{L = 10\,\mathrm{mH}}{C = 10\,\mu\mathrm{F}}}
+\risposte{%
+a) $f_0 =$ \riga[22mm] \ $\bar Z =$ \riga[16mm]\\
+b) $X_L =$ \riga[20mm] \ $X_C =$ \riga[16mm]\\
+\quad $X = X_L - X_C =$ \riga[30mm]\\
+\quad $|Z| =$ \riga[20mm] \ $\varphi =$ \riga[16mm]\\}
+\controlla{\emph{Impedenza dei componenti}, RLC in serie; $R = 20\U{\Omega}$, $L = 10\U{mH}$, $C = 10\U{\mu F}$; usa il pulsante
+della risonanza, poi porta $f$ a $1\U{kHz}$.}
+\end{esercizio}
+
+\tipo{Tipo 4 -- Circuiti in parallelo: i fasori delle correnti}
+
+\begin{esercizio}{12}{Un resistore $R = 40\U{\Omega}$ e un induttore con $X_L = 30\U{\Omega}$ sono in parallelo,
+alimentati con $\bar V = 120\U{V}\ang{0}$. Calcola le correnti nei due rami, disegna i loro fasori (la corrente nel
+resistore è in fase con $\bar V$, quella nell'induttore è in ritardo di $90^\circ$, cioè verso il basso) e sommali per
+trovare la corrente totale. Ricava poi $\bar Z$.}
+\schema{\paralleloDue{L}{R = 40\,\Omega}{X_L = 30\,\Omega}}
+\risposte{%
+$I_R = \VM / R =$ \riga[16mm] \ $I_L = \VM / X_L =$ \riga[14mm]\\
+$\IM = \sqrt{I_R^2 + I_L^2} =$ \riga[30mm]\\
+$\varphi_I = \atan(-I_L / I_R) =$ \riga[24mm]\\
+$|Z| = \VM / \IM =$ \riga[18mm] \ $\varphi = -\varphi_I =$ \riga[10mm]\\}
+\controlla{\emph{Impedenza dei componenti}, RL in parallelo; $f = 50\U{Hz}$, $R = 40\U{\Omega}$, $L = 95{,}5\U{mH}$ ($X_L = 30\U{\Omega}$).}
+\end{esercizio}
+
+\begin{esercizio}{13}{Un resistore $R = 20\U{\Omega}$ e un condensatore con $X_C = 15\U{\Omega}$ sono in parallelo,
+alimentati con $\bar V = 60\U{V}\ang{0}$. Calcola le correnti nei due rami, disegna i fasori (la corrente nel
+condensatore è in anticipo di $90^\circ$, cioè verso l'alto), trova la corrente totale e ricava $\bar Z$. Il circuito
+è ohmico-induttivo o ohmico-capacitivo?}
+\schema{\paralleloDue{C}{R = 20\,\Omega}{X_C = 15\,\Omega}}
+\risposte{%
+$I_R =$ \riga[22mm] \ $I_C =$ \riga[22mm]\\
+$\IM =$ \riga[22mm] \ $\varphi_I =$ \riga[20mm]\\
+$\bar Z =$ \riga[22mm] $\angle$ \riga[18mm]\\
+Il circuito è \riga[40mm]\\}
+\controlla{\emph{Impedenza dei componenti}, RC in parallelo; $f = 50\U{Hz}$, $R = 20\U{\Omega}$, $C = 212\U{\mu F}$ ($X_C = 15\U{\Omega}$).}
+\end{esercizio}
+
+\end{document}

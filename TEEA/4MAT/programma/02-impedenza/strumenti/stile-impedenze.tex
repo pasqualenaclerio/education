@@ -1,0 +1,80 @@
+% ---------------------------------------------------------------------------
+%  Stile comune di esercitazione e soluzioni sulle impedenze (TEEA 4MAT, pdfLaTeX).
+%  Viene incluso con \input da esercitazione-impedenze.tex e soluzioni-impedenze.tex.
+%  Schemi: resistori a zig-zag (american resistors), induttori a spirale (cute inductors).
+% ---------------------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper, top=14mm, bottom=18mm, left=16mm, right=16mm, footskip=9mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[table]{xcolor}
+\usepackage{amsmath, amssymb, graphicx, fancyhdr, lastpage, tabularx, array, needspace}
+\usepackage[most]{tcolorbox}
+\usepackage[siunitx, american resistors, american currents, cute inductors]{circuitikz}
+\ctikzset{bipoles/thickness=1}
+
+\definecolor{scuro}{HTML}{2F3338}
+\definecolor{tipo}{HTML}{4DA7AD}
+\definecolor{grigio}{HTML}{E9ECEF}
+\definecolor{riga}{HTML}{F4F4F4}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\raggedbottom
+
+\newcommand{\U}[1]{\,\mathrm{#1}}
+% \ang di siunitx viene ridefinito: qui scrive l'angolo di un fasore
+\renewcommand{\ang}[1]{\angle\,{#1}^\circ}
+% valori massimi: pedice m in tondo, come sul sito
+\newcommand{\VM}{V_{\mathrm{m}}}
+\newcommand{\IM}{I_{\mathrm{m}}}
+\newcommand{\atan}{\tan^{-1}}
+
+\newcommand{\intestazione}[1]{%
+  \begin{minipage}[c]{20mm}\includegraphics[width=18mm]{logo-isis.png}\end{minipage}%
+  \begin{minipage}[c]{\dimexpr\linewidth-20mm}
+    {\fontsize{20}{24}\selectfont\bfseries\color{scuro} #1}\par\vspace{1mm}
+    {\footnotesize\bfseries Indirizzo: IP14 -- MANUTENZIONE E ASSISTENZA TECNICA \quad -- \quad Classe 4MAT}
+  \end{minipage}\par\vspace{2mm}
+  {\color{scuro}\rule{\linewidth}{0.8pt}}\par\vspace{3mm}}
+\newcommand{\titolo}[2]{%
+  \begin{tcolorbox}[colback=grigio, colframe=grigio, arc=0pt, left=6pt, right=6pt, top=5pt, bottom=5pt]
+    {\Large\bfseries\color{scuro} #1}\par\vspace{2mm}{\small #2}
+  \end{tcolorbox}}
+\newcommand{\tipo}[1]{\par\Needspace{18\baselineskip}\vspace{2mm}{\large\bfseries\color{tipo} #1}\par\vspace{-1.5mm}{\color{tipo}\rule{\linewidth}{0.5pt}}\par\vspace{0.5mm}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize I.S.I.S. Sacile-Brugnera | sede: ``Piero Della Valentina'' | Esercitazione TEEA 4MAT -- Impedenze e fasori}
+\fancyfoot[R]{\scriptsize Pagina \thepage\ di \pageref{LastPage}}
+
+% ---------------------------------------------------------------------------
+%  Schemi degli esercizi (A e B sono i morsetti)
+% ---------------------------------------------------------------------------
+\newcommand{\morsA}[1]{\draw #1 node[ocirc]{} node[left]{A};}
+\newcommand{\morsB}[1]{\draw #1 node[ocirc]{} node[right]{B};}
+
+% serie di due bipoli: #1, #2 = bipolo (R, L, C), #3, #4 = etichette
+\newcommand{\serieDue}[4]{%
+\begin{circuitikz}[line width=0.6pt]
+  \draw (0,0) -- (0.5,0) to[#1, l={$#3$}] (2.7,0) to[#2, l={$#4$}] (4.9,0) -- (5.4,0);
+  \morsA{(0,0)} \morsB{(5.4,0)}
+\end{circuitikz}}
+
+% serie R, L, C con etichette
+\newcommand{\serieTre}[3]{%
+\begin{circuitikz}[line width=0.6pt]
+  \draw (0,0) -- (0.5,0) to[R, l={$#1$}] (2.6,0) to[L, l={$#2$}] (4.7,0) to[C, l={$#3$}] (6.8,0) -- (7.3,0);
+  \morsA{(0,0)} \morsB{(7.3,0)}
+\end{circuitikz}}
+
+% parallelo: R sul ramo in alto, #1 (L o C) sul ramo in basso; #2, #3 = etichette
+\newcommand{\paralleloDue}[3]{%
+\begin{circuitikz}[line width=0.6pt]
+  \draw (0,0) -- (0.9,0) -- (0.9,0.8) -- (1.2,0.8) to[R, l={$#2$}] (3.4,0.8) -- (3.7,0.8) -- (3.7,0) -- (4.6,0);
+  \draw (0.9,0) -- (0.9,-0.8) -- (1.2,-0.8) to[#1, l_={$#3$}] (3.4,-0.8) -- (3.7,-0.8) -- (3.7,0);
+  \draw (0.9,0) node[circ]{}; \draw (3.7,0) node[circ]{};
+  \morsA{(0,0)} \morsB{(4.6,0)}
+\end{circuitikz}}

@@ -21,6 +21,9 @@
 \setlength{\parskip}{3pt}
 
 \newcommand{\U}[1]{\,\mathrm{#1}}
+% valori massimi: pedice m in tondo, come sul sito
+\newcommand{\VM}{V_{\mathrm{m}}}
+\newcommand{\IM}{I_{\mathrm{m}}}
 \newcommand{\ang}[1]{\angle\,{#1}^\circ}
 
 \newcommand{\intestazione}[2]{%
@@ -54,7 +57,7 @@
 
 \intestazione{SOLUZIONI ESERCITAZIONE}{Impedenze e fasori -- Soluzioni}
 
-I moduli sono valori efficaci e i risultati sono arrotondati a tre cifre significative. L'angolo dell'impedenza è
+I moduli dei fasori sono valori massimi ($\VM$, $\IM$) e i risultati sono arrotondati a tre cifre significative. Gli angoli si ricavano con il tasto $\tan^{-1}$ della calcolatrice, in gradi (in matematica: arcotangente). L'angolo dell'impedenza è
 $\varphi = \varphi_V - \varphi_I$: con $\varphi$ positivo la corrente è \emph{in ritardo} sulla tensione (carico induttivo),
 con $\varphi$ negativo è \emph{in anticipo} (carico capacitivo). Nei diagrammi la scala è una scelta possibile, non l'unica:
 per esempio nell'esercizio 1 un quadretto può valere $50\U{V}$ per la tensione e $1\U{A}$ per la corrente.
@@ -62,7 +65,7 @@ per esempio nell'esercizio 1 un quadretto può valere $50\U{V}$ per la tensione 
 \tipo{Tipo 1 -- Impedenza da tensione e corrente}
 
 \begin{tabella}{@{}C{7mm} P{18mm} P{20mm} P{27mm} P{31mm} P{21mm} L@{}}
-\textbf{Es.} & $\boldsymbol{\bar V}$ & $\boldsymbol{\bar I}$ & $\boldsymbol{|Z| = |V|/|I|}$ & $\boldsymbol{\varphi = \varphi_V - \varphi_I}$ & $\boldsymbol{\bar Z}$ & \textbf{Tipo di carico}\\
+\textbf{Es.} & $\boldsymbol{\bar V}$ & $\boldsymbol{\bar I}$ & $\boldsymbol{|Z| = \VM/\IM}$ & $\boldsymbol{\varphi = \varphi_V - \varphi_I}$ & $\boldsymbol{\bar Z}$ & \textbf{Tipo di carico}\\
 1  & $230\U{V}\ang{0}$  & $4{,}6\U{A}\ang{-30}$ & $230/4{,}6 = 50\U{\Omega}$ & $0^\circ - (-30^\circ) = 30^\circ$ & $50\U{\Omega}\ang{30}$ & ohmico-induttivo: $I$ in ritardo di $30^\circ$\\
 2  & $12\U{V}\ang{20}$  & $0{,}2\U{A}\ang{65}$  & $12/0{,}2 = 60\U{\Omega}$ & $20^\circ - 65^\circ = -45^\circ$ & $60\U{\Omega}\ang{-45}$ & ohmico-capacitivo: $I$ in \textbf{anticipo} di $45^\circ$\\
 3a & $50\U{V}\ang{90}$  & $2\U{A}\ang{0}$       & $50/2 = 25\U{\Omega}$ & $90^\circ - 0^\circ = 90^\circ$ & $25\U{\Omega}\ang{90}$ & induttivo puro: $I$ in ritardo di $90^\circ$\\
@@ -71,7 +74,7 @@ per esempio nell'esercizio 1 un quadretto può valere $50\U{V}$ per la tensione 
 
 \vspace{1mm}
 \begin{tabella}{@{}C{7mm} P{18mm} P{20mm} P{27mm} P{31mm} P{21mm} L@{}}
-\textbf{Es.} & $\boldsymbol{\bar V}$ & $\boldsymbol{\bar Z}$ & $\boldsymbol{|I| = |V|/|Z|}$ & $\boldsymbol{\varphi_I = \varphi_V - \varphi}$ & $\boldsymbol{\bar I}$ & \textbf{Corrente}\\
+\textbf{Es.} & $\boldsymbol{\bar V}$ & $\boldsymbol{\bar Z}$ & $\boldsymbol{\IM = \VM/|Z|}$ & $\boldsymbol{\varphi_I = \varphi_V - \varphi}$ & $\boldsymbol{\bar I}$ & \textbf{Corrente}\\
 4 & $24\U{V}\ang{0}$ & $120\U{\Omega}\ang{60}$ & $24/120 = 0{,}2\U{A}$ & $0^\circ - 60^\circ = -60^\circ$ & $0{,}2\U{A}\ang{-60}$ & in ritardo di $60^\circ$ (ohmico-induttivo)\\
 \end{tabella}
 \formule{Nel laboratorio, per l'esercizio 4, basta scrivere \mbox{$I = 0{,}2\U{A}$} con fase \mbox{$-60^\circ$} e controllare che compaia \mbox{$\bar Z = 120\U{\Omega}\ang{60}$}.}
@@ -91,21 +94,21 @@ per esempio nell'esercizio 1 un quadretto può valere $50\U{V}$ per la tensione 
 
 \begin{tabella}{@{}C{8mm} P{30mm} P{42mm} P{25mm} P{22mm} L@{}}
 \textbf{Es.} & \textbf{Dati} & \textbf{Reattanza totale} $\boldsymbol{X}$ & $\boldsymbol{|Z|}$ & $\boldsymbol{\varphi}$ & $\boldsymbol{\bar Z}$ \textbf{e corrente}\\
-8 & $R = 30\U{\Omega}$, $L = 63{,}7\U{mH}$, $f = 100\U{Hz}$ & $X_L = 2\pi \cdot 100 \cdot 0{,}0637 = 40\U{\Omega}$ & $\sqrt{30^2 + 40^2} = 50\U{\Omega}$ & $\arctan\frac{40}{30} = 53{,}1^\circ$ & $50\U{\Omega}\ang{53{,}1}$, ohmico-induttivo;\newline $|I| = 100/50 = 2\U{A}$, in ritardo di $53{,}1^\circ$\\
-9 & $R = 60\U{\Omega}$, $C = 26{,}5\U{\mu F}$, $f = 100\U{Hz}$ & $X_C = 1/(2\pi \cdot 100 \cdot 26{,}5 \cdot 10^{-6}) = 60\U{\Omega}$, quindi $X = -60\U{\Omega}$ & $\sqrt{60^2 + 60^2} = 84{,}9\U{\Omega}$ & $\arctan\frac{-60}{60} = -45^\circ$ & $84{,}9\U{\Omega}\ang{-45}$,\newline ohmico-capacitivo\\
-10 & $R = 40\U{\Omega}$, $X_L = 80\U{\Omega}$, $X_C = 50\U{\Omega}$ & $X = 80 - 50 = 30\U{\Omega}$ & $\sqrt{40^2 + 30^2} = 50\U{\Omega}$ & $\arctan\frac{30}{40} = 36{,}9^\circ$ & $50\U{\Omega}\ang{36{,}9}$;\newline $|I| = 100/50 = 2\U{A}$, in \textbf{ritardo} di $36{,}9^\circ$\\
+8 & $R = 30\U{\Omega}$, $L = 63{,}7\U{mH}$, $f = 100\U{Hz}$ & $X_L = 2\pi \cdot 100 \cdot 0{,}0637 = 40\U{\Omega}$ & $\sqrt{30^2 + 40^2} = 50\U{\Omega}$ & $\tan^{-1}\frac{40}{30} = 53{,}1^\circ$ & $50\U{\Omega}\ang{53{,}1}$, ohmico-induttivo;\newline $\IM = 100/50 = 2\U{A}$, in ritardo di $53{,}1^\circ$\\
+9 & $R = 60\U{\Omega}$, $C = 26{,}5\U{\mu F}$, $f = 100\U{Hz}$ & $X_C = 1/(2\pi \cdot 100 \cdot 26{,}5 \cdot 10^{-6}) = 60\U{\Omega}$, quindi $X = -60\U{\Omega}$ & $\sqrt{60^2 + 60^2} = 84{,}9\U{\Omega}$ & $\tan^{-1}\frac{-60}{60} = -45^\circ$ & $84{,}9\U{\Omega}\ang{-45}$,\newline ohmico-capacitivo\\
+10 & $R = 40\U{\Omega}$, $X_L = 80\U{\Omega}$, $X_C = 50\U{\Omega}$ & $X = 80 - 50 = 30\U{\Omega}$ & $\sqrt{40^2 + 30^2} = 50\U{\Omega}$ & $\tan^{-1}\frac{30}{40} = 36{,}9^\circ$ & $50\U{\Omega}\ang{36{,}9}$;\newline $\IM = 100/50 = 2\U{A}$, in \textbf{ritardo} di $36{,}9^\circ$\\
 11a & $R = 20\U{\Omega}$, $L = 10\U{mH}$, $C = 10\U{\mu F}$ & $f_0 = 1/(2\pi\sqrt{0{,}01 \cdot 10^{-5}}) = 503\U{Hz}$: $X_L = X_C$, $X = 0$ & $|Z| = R = 20\U{\Omega}$ & $0^\circ$ & $20\U{\Omega}\ang{0}$: risonanza, $|Z|$ minima, corrente massima e in fase\\
-11b & stesso circuito a $f = 1\U{kHz}$ & $X_L = 62{,}8\U{\Omega}$, $X_C = 15{,}9\U{\Omega}$, $X = 46{,}9\U{\Omega}$ & $\sqrt{20^2 + 46{,}9^2} = 51{,}0\U{\Omega}$ & $\arctan\frac{46{,}9}{20} = 66{,}9^\circ$ & $51{,}0\U{\Omega}\ang{66{,}9}$: sopra $f_0$ prevale L, ohmico-induttivo\\
+11b & stesso circuito a $f = 1\U{kHz}$ & $X_L = 62{,}8\U{\Omega}$, $X_C = 15{,}9\U{\Omega}$, $X = 46{,}9\U{\Omega}$ & $\sqrt{20^2 + 46{,}9^2} = 51{,}0\U{\Omega}$ & $\tan^{-1}\frac{46{,}9}{20} = 66{,}9^\circ$ & $51{,}0\U{\Omega}\ang{66{,}9}$: sopra $f_0$ prevale L, ohmico-induttivo\\
 \end{tabella}
-\formule{In serie: stessa corrente, si sommano le impedenze punta-coda \qquad \mbox{$X = X_L - X_C$} \qquad \mbox{$|Z| = \sqrt{R^2 + X^2}$} \qquad \mbox{$\varphi = \arctan(X/R)$} \qquad \mbox{$X > 0$} induttivo, \mbox{$X < 0$} capacitivo.}
+\formule{In serie: stessa corrente, si sommano le impedenze punta-coda \qquad \mbox{$X = X_L - X_C$} \qquad \mbox{$|Z| = \sqrt{R^2 + X^2}$} \qquad \mbox{$\varphi = \tan^{-1}(X/R)$} \qquad \mbox{$X > 0$} induttivo, \mbox{$X < 0$} capacitivo.}
 
 \tipo{Tipo 4 -- Circuiti in parallelo: i fasori delle correnti}
 
 \begin{tabella}{@{}C{8mm} P{30mm} P{18mm} P{22mm} P{33mm} P{30mm} L@{}}
-\textbf{Es.} & \textbf{Dati} & $\boldsymbol{I_R}$ & $\boldsymbol{I_L}$ \textbf{o} $\boldsymbol{I_C}$ & $\boldsymbol{|I|}$ \textbf{e} $\boldsymbol{\varphi_I}$ & $\boldsymbol{\bar Z}$ & \textbf{Circuito}\\
-12 & $R = 40\U{\Omega}$, $X_L = 30\U{\Omega}$, $\bar V = 120\U{V}\ang{0}$ & $120/40 = 3\U{A}$, a $0^\circ$ & $120/30 = 4\U{A}$, a $-90^\circ$ & $\sqrt{3^2 + 4^2} = 5\U{A}$\newline $-\arctan(4/3) = -53{,}1^\circ$ & $120/5 = 24\U{\Omega}$\newline $\bar Z = 24\U{\Omega}\ang{53{,}1}$ & ohmico-induttivo\\
-13 & $R = 20\U{\Omega}$, $X_C = 15\U{\Omega}$, $\bar V = 60\U{V}\ang{0}$ & $60/20 = 3\U{A}$, a $0^\circ$ & $60/15 = 4\U{A}$, a $+90^\circ$ & $\sqrt{3^2 + 4^2} = 5\U{A}$\newline $+\arctan(4/3) = +53{,}1^\circ$ & $60/5 = 12\U{\Omega}$\newline $\bar Z = 12\U{\Omega}\ang{-53{,}1}$ & ohmico-capacitivo\\
+\textbf{Es.} & \textbf{Dati} & $\boldsymbol{I_R}$ & $\boldsymbol{I_L}$ \textbf{o} $\boldsymbol{I_C}$ & $\boldsymbol{\IM}$ \textbf{e} $\boldsymbol{\varphi_I}$ & $\boldsymbol{\bar Z}$ & \textbf{Circuito}\\
+12 & $R = 40\U{\Omega}$, $X_L = 30\U{\Omega}$, $\bar V = 120\U{V}\ang{0}$ & $120/40 = 3\U{A}$, a $0^\circ$ & $120/30 = 4\U{A}$, a $-90^\circ$ & $\sqrt{3^2 + 4^2} = 5\U{A}$\newline $\tan^{-1}(-4/3) = -53{,}1^\circ$ & $120/5 = 24\U{\Omega}$\newline $\bar Z = 24\U{\Omega}\ang{53{,}1}$ & ohmico-induttivo\\
+13 & $R = 20\U{\Omega}$, $X_C = 15\U{\Omega}$, $\bar V = 60\U{V}\ang{0}$ & $60/20 = 3\U{A}$, a $0^\circ$ & $60/15 = 4\U{A}$, a $+90^\circ$ & $\sqrt{3^2 + 4^2} = 5\U{A}$\newline $\tan^{-1}(4/3) = +53{,}1^\circ$ & $60/5 = 12\U{\Omega}$\newline $\bar Z = 12\U{\Omega}\ang{-53{,}1}$ & ohmico-capacitivo\\
 \end{tabella}
-\formule{In parallelo: stessa tensione, si sommano le correnti dei rami (non le impedenze) \qquad \mbox{$|I| = \sqrt{I_R^2 + (I_C - I_L)^2}$} \qquad \mbox{$|Z| = |V|/|I|$} \qquad \mbox{$\varphi = -\varphi_I$} \qquad \mbox{$|Z|$} è più piccola di ogni ramo: \mbox{$24\U{\Omega} < 30, 40\U{\Omega}$}; \ \mbox{$12\U{\Omega} < 15, 20\U{\Omega}$}.}
+\formule{In parallelo: stessa tensione, si sommano le correnti dei rami (non le impedenze) \qquad \mbox{$\IM = \sqrt{I_R^2 + (I_C - I_L)^2}$} \qquad \mbox{$\varphi_I = \tan^{-1}((I_C - I_L)/I_R)$} \qquad \mbox{$|Z| = \VM/\IM$} \qquad \mbox{$\varphi = -\varphi_I$} \qquad \mbox{$|Z|$} è più piccola di ogni ramo: \mbox{$24\U{\Omega} < 30, 40\U{\Omega}$}; \ \mbox{$12\U{\Omega} < 15, 20\U{\Omega}$}.}
 
 \end{document}
