@@ -1,48 +1,50 @@
 ---
 layout: default
-title: education
+title: TEEA — Laboratory
 ---
 
-# education
+# TEEA — Laboratory
 
-### Teaching materials — Professor Pasquale Naclerio
+### Educational web apps
 
-Welcome to **education**, a teaching project collecting lecture notes, exercises, programmes, examples and projects used during lessons and laboratory activities.
+This page collects all the **laboratory web apps** for **TEEA – Electrical and Electronic Technologies and Applications**, organised by class.
 
-The materials are mainly intended for the **MAT – Manutenzione e Assistenza Tecnica** (*Maintenance and Technical Assistance*) vocational pathway and are organised by subject and class.
+The web apps are interactive tools that run directly in the browser during laboratory activities, to simulate circuits, view graphs and check the results of exercises.
 
-{% include citazioni.html %}
+## Instrument simulators
 
-## Choose a subject
+The laboratory bench instruments reproduced in the browser, shared by all classes: learn how to use them before getting hands-on.
 
-<div class="schede">
-<div class="scheda rosa">
-<img src="/education/assets/img/fulmine.svg" alt="">
-<h3><a href="/education/TEEA/index.en.html">TEEA</a></h3>
-<p>Electrical and Electronic Technologies and Applications: electrical engineering, electronics, circuits, measurements and practical applications.</p>
-<div class="chips"><a href="/education/TEEA/3MAT/index.en.html">3MAT</a><a href="/education/TEEA/4MAT/index.en.html">4MAT</a><a href="/education/TEEA/5MAT/index.en.html">5MAT</a></div>
-</div>
-<div class="scheda ciano">
-<img src="/education/assets/img/chiave.svg" alt="">
-<h3><a href="/education/TTIM/index.en.html">TTIM</a></h3>
-<p>Installation and Maintenance Technologies and Techniques: systems, diagnostics, safety and technical management.</p>
-<div class="chips"><a href="/education/TTIM/3MAT/index.en.html">3MAT</a><a href="/education/TTIM/4MAT/index.en.html">4MAT</a><a href="/education/TTIM/5MAT/index.en.html">5MAT</a></div>
-</div>
-<div class="scheda viola">
-<img src="/education/assets/img/chip.svg" alt="">
-<h3><a href="/education/ARDUINO/index.en.html">ARDUINO</a></h3>
-<p>Projects in electronics, programming, sensors, data acquisition, automation and control.</p>
-<div class="chips"><a href="/education/ARDUINO/index.en.html">PROJECTS</a></div>
-</div>
+<div class="app-grid">
+<a class="app" href="/education/TEEA/laboratorio/oscilloscopio-lab/"><strong>Measurement bench</strong><span>Two-channel oscilloscope, power supply and function generator; choice of make and model (Hameg, LABOS), probes, RC network and PDF printout (in Italian).</span><em>▶ START</em></a>
 </div>
 
-## Laboratory
+## 3MAT
 
-**Educational web apps** that run in the browser during laboratory activities: circuit simulations, graphs and signals.
+<div class="app-grid">
+<a class="app" href="/education/TEEA/3MAT/laboratorio/laboratorio-legge-ohm/"><strong>Ohm's law</strong><span>Source and resistors: Ohm's law, V–I characteristic, colour code, series and parallel, power and energy (in Italian).</span><em>▶ START</em></a>
+</div>
 
-<a class="btn" href="/education/TEEA/laboratorio/index.en.html">TEEA web apps</a>
-<a class="btn btn-ciano" href="/education/TEEA/laboratorio/oscilloscopio-lab/">Oscilloscope</a>
+[3MAT laboratory page](/education/TEEA/3MAT/laboratorio/index.en.html)
 
-## Use of the material
+## 4MAT
 
-The material is available free of charge for educational and training purposes and may be reused provided that the source and author are clearly cited.
+<div class="app-grid">
+<a class="app" href="/education/TEEA/4MAT/laboratorio/ca/"><strong>Alternating current</strong><span>Phasors, sine waves, phase shift, R-L-C impedance, power and RMS values (in Italian).</span><em>▶ START</em></a>
+<a class="app" href="/education/TEEA/4MAT/laboratorio/filtri_rc/"><strong>RC filters</strong><span>Low-pass, high-pass and band-pass filters on signals with harmonics and noisy audio (in Italian).</span><em>▶ START</em></a>
+<a class="app" href="/education/TEEA/4MAT/laboratorio/laboratorio-impedenze/"><strong>Impedance lab</strong><span>Impedance from voltage and current; impedance of R, L and C in series and in parallel, resonance, draggable phasors (in Italian).</span><em>▶ START</em></a>
+</div>
+
+[4MAT laboratory page](/education/TEEA/4MAT/laboratorio/index.en.html)
+
+## 5MAT
+
+<div class="app-grid">
+<div class="vuoto">WEB APPS COMING SOON…</div>
+</div>
+
+[5MAT laboratory page](/education/TEEA/5MAT/laboratorio/index.en.html)
+
+---
+
+[← Back to TEEA](/education/TEEA/index.en.html)
