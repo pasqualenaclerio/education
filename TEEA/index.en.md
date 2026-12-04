@@ -36,3 +36,4 @@ This section contains teaching materials for the **MAT – Manutenzione e Assist
 The **educational web apps** used during laboratory activities, collected on a single page and organised by class.
 
 <a class="btn" href="/education/TEEA/laboratorio/index.en.html">Go to the TEEA laboratory</a>
+<a class="btn btn-ciano" href="/education/TEEA/laboratorio/oscilloscopio-lab/">Oscilloscope</a>

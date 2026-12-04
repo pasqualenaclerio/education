@@ -14,6 +14,7 @@ Questa cartella raccoglie dispense, esercitazioni, esempi e materiali utilizzati
 - [`4MAT`](4MAT/) — materiali per la classe 4ª MAT
 - [`5MAT`](5MAT/) — materiali per la classe 5ª MAT
 - [`laboratorio`](laboratorio/) — pagina con tutte le web app di laboratorio
+  - [`oscilloscopio-lab`](laboratorio/oscilloscopio-lab/) — Banco di misura: oscilloscopio, alimentatore e generatore di funzioni
 
 Ogni classe contiene inoltre una cartella `laboratorio` con le relative web app.
 

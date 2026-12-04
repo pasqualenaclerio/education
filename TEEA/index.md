@@ -36,3 +36,4 @@ Questa sezione raccoglie il materiale didattico destinato alle classi del percor
 Le **web app didattiche** utilizzate nelle attività di laboratorio, raccolte in un'unica pagina e organizzate per classe.
 
 <a class="btn" href="/education/TEEA/laboratorio/">Vai al laboratorio TEEA</a>
+<a class="btn btn-ciano" href="/education/TEEA/laboratorio/oscilloscopio-lab/">Oscilloscopio</a>

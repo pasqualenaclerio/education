@@ -14,6 +14,7 @@ This folder contains lecture notes, exercises, examples, and materials used duri
 - [`4MAT`](4MAT/) — materials for the 4th-year MAT class
 - [`5MAT`](5MAT/) — materials for the 5th-year MAT class
 - [`laboratorio`](laboratorio/) — page listing all laboratory web apps
+  - [`oscilloscopio-lab`](laboratorio/oscilloscopio-lab/) — Measurement bench: oscilloscope, power supply and function generator (in Italian)
 
 Each class folder also contains a `laboratorio` folder with its web apps.
 
