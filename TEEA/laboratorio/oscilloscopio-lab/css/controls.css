@@ -1,0 +1,157 @@
+/* controls.css — Manopole, pulsanti con spia, deviatori a levetta, LED, display a 7 segmenti */
+
+/* ---------- Manopole ---------- */
+.knob { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 52px; }
+.knob__label {
+  font-size: 10.5px; letter-spacing: 0.06em; line-height: 1.1; text-align: center;
+  white-space: pre-line; min-height: 2.25em; display: flex; align-items: flex-end;
+  color: var(--ink);
+}
+.knob__body {
+  --ks: 56px;
+  position: relative; width: var(--ks); height: var(--ks);
+  margin: 7px; border-radius: 50%;
+  touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.knob__body.is-drag { cursor: grabbing; }
+.knob--l .knob__body { --ks: 74px; }
+.knob--s .knob__body { --ks: 38px; }
+.knob__body:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); }
+
+.knob__ticks {
+  position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px);
+  overflow: visible; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; pointer-events: none;
+}
+.knob--s .knob__ticks { stroke-width: 3; }
+
+.knob__cap {
+  position: absolute; inset: 9%; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #5d6266 0%, #2a2d30 46%, #0f1011 100%);
+  box-shadow:
+    0 0 0 3px #a3a8a3, 0 0 0 4px #5f645f,
+    0 4px 7px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.knob__mark {
+  position: absolute; left: 50%; top: 5%;
+  width: 3px; height: 36%; margin-left: -1.5px; border-radius: 2px;
+  background: #f4f4ee;
+}
+.knob--red .knob__cap { background: radial-gradient(circle at 36% 30%, #ea6b62, #a8241d 55%, #5c0f0b); }
+.knob--trim .knob__cap { background: radial-gradient(circle at 36% 30%, #9aa0a4, #5f6569 60%, #3a3f42); }
+.knob--trim .knob__mark { top: 0; height: 100%; width: 2.5px; background: #1b1e20; }
+.knob--alu .knob__cap {
+  background: radial-gradient(circle at 36% 30%, #f6f7f3, #bfc3bd 55%, #80857f);
+  box-shadow: 0 0 0 3px #1a1d1f, 0 0 0 4px #4d5357, 0 4px 7px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+.knob--alu .knob__mark { background: #e03a2f; }
+
+.knob__value {
+  font-size: 11.5px; min-height: 1.3em; color: var(--ink-soft);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+body.hide-aux .knob__value--aux { visibility: hidden; }
+
+/* inserimento dei valori da tastiera (tasto «Scrivi i valori») */
+body.kbd-entry .knob__value,
+body.kbd-entry.hide-aux .knob__value--aux {
+  visibility: visible; cursor: text;
+  padding: 1px 6px; border-radius: 3px; min-width: 4.5em; text-align: center;
+  border: 1px dashed currentColor; background: rgba(255, 255, 255, 0.35);
+}
+body.kbd-entry .knob__value:hover { border-style: solid; }
+body.kbd-entry .gen .knob__value { background: rgba(0, 0, 0, 0.25); }
+.knob__edit {
+  font: inherit; font-size: 12px; width: 7.5em; text-align: center;
+  padding: 2px 4px; border: 1.5px solid #2a4d74; border-radius: 3px;
+  background: #fff; color: #1c2a36; font-variant-numeric: tabular-nums;
+}
+.knob__edit.is-bad { border-color: #c0392b; background: #fdecea; }
+
+/* ---------- Spie ---------- */
+.led {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.led--red { background: #4a1713; }
+.led--green { background: #173d1e; }
+.led--amber { background: #4a3510; }
+.led--red.is-on { background: #ff4b3e; box-shadow: 0 0 6px 2px rgba(255, 75, 62, 0.65); }
+.led--green.is-on { background: #59f06f; box-shadow: 0 0 6px 2px rgba(89, 240, 111, 0.6); }
+.led--amber.is-on { background: #ffb42e; box-shadow: 0 0 6px 2px rgba(255, 180, 46, 0.6); }
+
+.ind { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.06em; }
+
+/* ---------- Pulsanti ---------- */
+.pb { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pb__btn {
+  font: inherit; font-size: 10.5px; letter-spacing: 0.05em; line-height: 1.05; white-space: pre-line;
+  min-width: 44px; min-height: 26px; padding: 3px 7px; border-radius: 3px; cursor: pointer;
+  color: #1f2c39;
+  border: 1px solid #7f837e;
+  background: linear-gradient(#f0f1ec, #c3c6bf);
+  box-shadow: 0 2px 0 #878b86, 0 3px 4px rgba(0, 0, 0, 0.25);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.pb__btn:hover:not(:disabled) { background: linear-gradient(#f7f8f4, #cdd0c9); }
+.pb__btn[aria-pressed="true"] {
+  transform: translateY(2px);
+  background: linear-gradient(#d3d6cf, #bcbfb8);
+  box-shadow: 0 0 0 #878b86, inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.pb__btn:disabled { opacity: 0.5; cursor: default; }
+.pb__btn svg { width: 22px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.pb__cap { font-size: 10px; letter-spacing: 0.08em; color: var(--ink-soft); min-height: 1.2em; }
+
+.gen .pb__btn {
+  color: #e9ece5; border-color: #15181a;
+  background: linear-gradient(#4c5257, #31363a);
+  box-shadow: 0 2px 0 #121416, 0 3px 4px rgba(0, 0, 0, 0.4);
+}
+.gen .pb__btn:hover:not(:disabled) { background: linear-gradient(#565d62, #393e42); }
+.gen .pb__btn[aria-pressed="true"] { background: linear-gradient(#2c3034, #33383c); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6); }
+
+/* ---------- Gruppi di pulsanti ---------- */
+.grp { display: flex; flex-direction: column; gap: 4px; }
+.grp__title { font-size: 10px; letter-spacing: 0.12em; color: var(--ink-soft); }
+.grp__row { display: flex; gap: 6px; flex-wrap: wrap; }
+.grp__row .pb__btn { min-width: 40px; }
+.grp--col .grp__row { flex-direction: column; gap: 8px; }
+.grp--col { align-items: center; }
+.grp--col .grp__title { text-align: center; }
+.grp--range .pb__btn { min-width: 36px; }
+
+/* ---------- Deviatore a levetta ---------- */
+.lever { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lever__title { font-size: 10px; letter-spacing: 0.1em; }
+.lever__body { display: flex; align-items: stretch; gap: 6px; }
+.lever__slot {
+  position: relative; width: 16px; height: 62px; padding: 0; cursor: pointer;
+  border: none; border-radius: 4px;
+  background: linear-gradient(90deg, #15181a, #30353a 50%, #15181a);
+  box-shadow: inset 0 1px 3px #000, 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.lever__handle {
+  --pos: 0;
+  position: absolute; left: -3px; width: 22px; height: 16px; border-radius: 3px;
+  top: calc(3px + var(--pos) * (100% - 22px));
+  background: linear-gradient(#f2f3ef, #a9ada7);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  transition: top 0.08s ease-out;
+}
+.lever__labels { display: flex; flex-direction: column; justify-content: space-between; }
+.lever__opt {
+  font: inherit; font-size: 10.5px; letter-spacing: 0.06em; text-align: left;
+  border: none; background: none; padding: 0 2px; cursor: pointer; color: var(--ink-soft);
+}
+.lever__opt.is-sel { color: var(--ink); font-weight: 700; }
+
+/* ---------- Display a 7 segmenti ---------- */
+.seg { display: flex; gap: 2px; }
+.seg__digit { width: 30px; height: 44px; }
+.seg__digit polygon, .seg__digit circle { fill: #2a0c09; }
+.seg__digit .on { fill: #ff4a37; filter: drop-shadow(0 0 2.5px rgba(255, 74, 55, 0.85)); }
+.display .ind { color: #c9cfca; }
+
+body.kbd-entry .entry-target { cursor: text; outline: 1px dashed rgba(140, 255, 120, 0.7); outline-offset: 3px; border-radius: 2px; }
+.entry__edit { width: 6em; font-size: 15px; }

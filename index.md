@@ -41,6 +41,7 @@ Il materiale è rivolto principalmente al percorso **MAT – Manutenzione e Assi
 Le **web app didattiche** da usare nel browser durante le attività di laboratorio: simulazioni di circuiti, grafici e segnali.
 
 <a class="btn" href="/education/TEEA/laboratorio/">Web app TEEA</a>
+<a class="btn btn-ciano" href="/education/TEEA/laboratorio/oscilloscopio-lab/">Oscilloscopio</a>
 
 ## Utilizzo del materiale
 

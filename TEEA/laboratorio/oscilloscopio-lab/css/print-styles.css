@@ -1,0 +1,107 @@
+/* print-styles.css — Stili didattici del foglio stampato (A, B, C). Solo in stampa. */
+
+@media print {
+  .ps { font-family: var(--font); color: #1d2731; font-size: 10pt; line-height: 1.35; }
+  .ps svg text { font-family: var(--font); }
+  .ps h2 { font-size: 12pt; margin: 0 0 2mm; }
+
+  .ps-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm;
+    padding: 2.5mm 4mm; margin-bottom: 3mm; border-radius: 3mm;
+    background: #eef3f7; border: 0.6pt solid #b9c6d1;
+  }
+  .ps-head h1 { margin: 0; font-size: 17pt; font-weight: 700; }
+  .ps-head p { margin: 0.5mm 0 0; color: #5d6873; font-size: 10pt; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ps-head dl { margin: 0; display: grid; grid-template-columns: auto 48mm; gap: 1mm 3mm; font-size: 10pt; }
+  .ps-head dt { color: #5d6873; }
+  .ps-head dd { margin: 0; font-weight: 600; border-bottom: 0.5pt solid #8a96a2; min-height: 4.5mm; }
+
+  /* elementi dei disegni */
+  .pk__l { font-size: 2.4px; font-weight: 700; fill: #1d2731; }
+  .pk__v { font-size: 2.6px; font-weight: 700; }
+  .ps-name { font-size: 3px; font-weight: 700; letter-spacing: 0.06em; fill: #1d2731; }
+  .ps-sm { font-size: 2.5px; fill: #1d2731; }
+  .ps-seg { font-family: "Consolas", "DejaVu Sans Mono", monospace !important; font-size: 7px; font-weight: 700; fill: #8dff7a; }
+  .ps-unit { font-size: 2.8px; font-weight: 700; fill: #8dff7a; }
+  .ps-ax { font-size: 2.8px; fill: #1d2731; font-variant-numeric: tabular-nums; }
+  .ps-axt { font-size: 3px; font-weight: 700; fill: #1d2731; }
+  .ps-mk { font-size: 0.36px; font-weight: 700; }
+  .ps-screen { display: block; border-radius: 2mm; }
+
+  .ps-blank { display: inline-block; min-width: 18mm; border-bottom: 0.7pt solid #1d2731; height: 4mm; vertical-align: -1mm; }
+  .ps-sol { color: #1d5fa8; }
+
+  /* ---- A: scheda di misura ---- */
+  .ps-a-top { display: grid; gap: 3mm; justify-items: center; }
+  .ps-a-screen { display: block; }
+  .ps-a-read { width: 100%; background: #fff8e6; border: 0.6pt solid #e0c36a; border-radius: 3mm; padding: 2.5mm 4mm; font-size: 10pt;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1mm 5mm; }
+  .ps-a-read h2 { grid-column: 1 / -1; margin: 0; }
+  .ps-a-read .ps-a-hint { grid-column: 1 / -1; }
+  .ps-a-h { margin: 4mm 0 1mm !important; }
+  .ps-a-rule { margin: 0 0 1mm; display: flex; gap: 2mm; align-items: center; color: var(--c); }
+  .ps-a-rule b { font-size: 11.5pt; white-space: nowrap; }
+  .ps-sq { flex: none; width: 5mm; height: 5mm; border: 0.8pt solid var(--c); border-left-width: 2.2pt; border-right-width: 2.2pt; border-top-width: 0.4pt; border-bottom-width: 0.4pt; }
+  .ps-sq--h { border-width: 2.2pt 0.4pt; }
+  .ps-a-hint { margin: 0.5mm 0 0; font-size: 8.5pt; color: #5d6873; }
+  .ps-a-inst { display: block; margin: 2mm auto 3mm; }
+  .ps-a-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .ps-a-box { border-left: 2.2pt solid var(--c); padding: 0.5mm 0 0.5mm 3.5mm; }
+  .ps-a-box h3 { margin: 0 0 1mm; color: var(--c); font-size: 11pt; }
+  .ps-a-box p { margin: 0 0 2.2mm; font-size: 9.5pt; white-space: nowrap; }
+  .ps-a-box .ps-blank { min-width: 12mm; }
+  .ps-a-meas table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .ps-a-meas th { text-align: left; padding: 2.5mm 2mm 2.5mm 0; width: 12mm; font-size: 11pt; }
+  .ps-a-box p { margin-bottom: 1.6mm !important; }
+  .ps-a-meas td { padding: 2.5mm 2mm; border-bottom: 0.4pt solid #c9d0d6; font-size: 9.5pt; }
+  .ps-a-meas .ps-blank { min-width: 13mm; }
+  .ps-a-q { margin: 3mm 0 0; }
+
+  /* ---- B: banco disegnato ---- */
+  .ps-b-bench { display: block; margin: 0 auto 3mm; }
+  .ps-b-chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .ps-b-chips span { --c: #1d2731; border: 0.8pt solid var(--c); color: var(--c); border-radius: 10mm; padding: 1mm 3.5mm; font-size: 9.5pt; font-weight: 600; }
+
+  /* ---- C: schede riassuntive ---- */
+  .ps-c-top { display: grid; grid-template-columns: auto 1fr; gap: 5mm; align-items: start; }
+  .ps-c-screen { margin: 0; }
+  .ps-c-screen figcaption { display: flex; gap: 5mm; justify-content: center; margin-top: 1.5mm; font-weight: 700; font-size: 10pt; }
+  .ps-c-cards { display: grid; gap: 2mm; }
+  .ps-card p { font-size: 9pt; }
+  .ps-card { border: 0.7pt solid #b9c6d1; border-radius: 3mm; padding: 2mm 3.5mm; background: #f7f9fa; }
+  .ps-card h3 { margin: 0 0 1mm; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #5d6873; }
+  .ps-card p { margin: 0.5mm 0; }
+  .ps-card__ico { width: 14mm; height: 9mm; float: right; }
+  .ps-card .ps-big { font-size: 16pt; font-weight: 700; line-height: 1.1; }
+  .ps-card .ps-mid { font-size: 11pt; font-weight: 700; }
+  .ps-mid small { font-size: 9pt; font-weight: 600; }
+  .ps-c-steps { margin-top: 3mm; }
+  .ps-c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .ps-step { border-left: 2.2pt solid var(--c); padding: 1mm 0 1mm 4mm; }
+  .ps-step h4 { margin: 0 0 1.5mm; color: var(--c); font-size: 10.5pt; }
+  .ps-step ol { margin: 0; padding-left: 5mm; display: grid; gap: 0.8mm; }
+  .ps-step li { font-size: 9pt; }
+  .ps-step li > span:first-child { color: #5d6873; font-size: 9pt; }
+  .ps-step li > span:first-child::after { content: ":"; }
+  .ps-step .ps-blank { min-width: 22mm; }
+
+
+  /* sezione «Il circuito» */
+  .ps-circ .ps-sm { font-size: 3.1px; }
+  .ps-circ { margin-top: 3mm; break-inside: avoid; border-top: 0.8pt solid #b9c6d1; padding-top: 3mm; }
+  .ps-circ__top { display: grid; grid-template-columns: auto 1fr; gap: 5mm; align-items: center; }
+  .ps-circ__sch { display: block; }
+  .ps-circ__f p { margin: 0 0 0.8mm; font-size: 9pt; color: #5d6873; }
+  .ps-eq { color: #1d2731; margin-left: 1.5mm; }
+  .ps-circ__note { color: #2c8a4a !important; font-weight: 600; }
+  .ps-circ__tbl { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 9.5pt; }
+  .ps-circ__tbl th, .ps-circ__tbl td { text-align: left; padding: 1mm 2mm; border-bottom: 0.4pt solid #c9d0d6; }
+  .ps-circ__tbl thead th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #5d6873; border-bottom: 0.8pt solid #1d2731; }
+  .ps-circ__tbl tbody th { font-weight: 600; width: 34%; }
+  .ps-circ__tbl .ps-blank { min-width: 28mm; }
+  .ps-circ__law { margin: 0.8mm 0 0 !important; font-size: 8pt !important; color: #5d6873; }
+  .ps-circ__conn { margin: 1mm 0 0; padding-left: 5mm; }
+
+  .ps-notes { margin-top: 5mm; break-inside: avoid; }
+  .ps-notes p { margin: 0; }
+}

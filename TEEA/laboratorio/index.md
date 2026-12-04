@@ -1,42 +1,48 @@
 ---
 layout: default
-title: TEEA — Laboratorio
+title: education
 ---
 
-# TEEA — Laboratorio
+# education
 
-### Web app didattiche
+### Materiali didattici — Prof. Pasquale Naclerio
 
-Questa pagina raccoglie tutte le **web app di laboratorio** di **TEEA – Tecnologie elettrico-elettroniche e applicazioni**, organizzate per classe.
+Benvenuto in **education**, un progetto didattico che raccoglie dispense, esercitazioni, programmi, esempi e progetti utilizzati durante le lezioni e le attività di laboratorio.
 
-Le web app sono strumenti interattivi da utilizzare direttamente nel browser durante le attività di laboratorio, per simulare circuiti, osservare grafici e verificare i risultati delle esercitazioni.
+Il materiale è rivolto principalmente al percorso **MAT – Manutenzione e Assistenza Tecnica** ed è organizzato per disciplina e classe.
 
-## 3MAT
+{% include citazioni.html %}
 
-<div class="app-grid">
-<a class="app" href="/education/TEEA/3MAT/laboratorio/laboratorio-legge-ohm/"><strong>Legge di Ohm</strong><span>Generatore e resistenze: legge di Ohm, caratteristica V–I, codice colori, serie e parallelo, potenza ed energia.</span><em>▶ START</em></a>
+## Scegli la disciplina
+
+<div class="schede">
+<div class="scheda rosa">
+<img src="/education/assets/img/fulmine.svg" alt="">
+<h3><a href="/education/TEEA/">TEEA</a></h3>
+<p>Tecnologie elettrico-elettroniche e applicazioni: elettrotecnica, elettronica, circuiti, misure e applicazioni pratiche.</p>
+<div class="chips"><a href="/education/TEEA/3MAT/">3MAT</a><a href="/education/TEEA/4MAT/">4MAT</a><a href="/education/TEEA/5MAT/">5MAT</a></div>
+</div>
+<div class="scheda ciano">
+<img src="/education/assets/img/chiave.svg" alt="">
+<h3><a href="/education/TTIM/">TTIM</a></h3>
+<p>Tecnologie e tecniche di installazione e manutenzione: impianti, diagnostica, sicurezza e gestione dei sistemi tecnici.</p>
+<div class="chips"><a href="/education/TTIM/3MAT/">3MAT</a><a href="/education/TTIM/4MAT/">4MAT</a><a href="/education/TTIM/5MAT/">5MAT</a></div>
+</div>
+<div class="scheda viola">
+<img src="/education/assets/img/chip.svg" alt="">
+<h3><a href="/education/ARDUINO/">ARDUINO</a></h3>
+<p>Progetti di elettronica, programmazione, sensoristica, acquisizione dati, automazione e controllo.</p>
+<div class="chips"><a href="/education/ARDUINO/">PROGETTI</a></div>
+</div>
 </div>
 
-[Pagina del laboratorio 3MAT](/education/TEEA/3MAT/laboratorio/)
+## Laboratorio
 
-## 4MAT
+Le **web app didattiche** da usare nel browser durante le attività di laboratorio: simulazioni di circuiti, grafici e segnali.
 
-<div class="app-grid">
-<a class="app" href="/education/TEEA/4MAT/laboratorio/ca/"><strong>Corrente alternata</strong><span>Fasori, sinusoidi, sfasamento, impedenza R-L-C, potenza e valori efficaci.</span><em>▶ START</em></a>
-<a class="app" href="/education/TEEA/4MAT/laboratorio/filtri_rc/"><strong>Filtri RC</strong><span>Filtri passa basso, passa alto e passa banda su segnali con armoniche e su audio con rumore.</span><em>▶ START</em></a>
-<a class="app" href="/education/TEEA/4MAT/laboratorio/laboratorio-impedenze/"><strong>Laboratorio delle impedenze</strong><span>Impedenza da tensione e corrente; impedenza di R, L e C in serie e in parallelo, risonanza, fasori da trascinare.</span><em>▶ START</em></a>
-</div>
+<a class="btn" href="/education/TEEA/laboratorio/">Web app TEEA</a>
+<a class="btn btn-ciano" href="/education/TEEA/laboratorio/oscilloscopio-lab/">Oscilloscopio</a>
 
-[Pagina del laboratorio 4MAT](/education/TEEA/4MAT/laboratorio/)
+## Utilizzo del materiale
 
-## 5MAT
-
-<div class="app-grid">
-<div class="vuoto">WEB APP IN ARRIVO…</div>
-</div>
-
-[Pagina del laboratorio 5MAT](/education/TEEA/5MAT/laboratorio/)
-
----
-
-[← Torna a TEEA](/education/TEEA/)
+Il materiale è disponibile gratuitamente per finalità didattiche e formative e può essere riutilizzato citando chiaramente la fonte e l'autore.

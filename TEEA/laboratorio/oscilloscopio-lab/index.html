@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banco di misura – oscilloscopio, alimentatore e generatore</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/instruments.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/bench.css">
+  <link rel="stylesheet" href="css/modelli/hameg.css">
+  <link rel="stylesheet" href="css/print.css">
+  <link rel="stylesheet" href="css/print-styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar__title">
+      <h1>Banco di misura</h1>
+      <p>Oscilloscopio, alimentatore e generatore di funzioni</p>
+    </div>
+    <div class="topbar__actions">
+      <label class="chk"><input type="checkbox" id="opt-values" checked> Valori sulle manopole</label>
+      <button class="btn btn--toggle" id="btn-kbd" type="button" aria-pressed="false" title="Fai clic sul numero sotto una manopola e scrivi il valore (Invio per confermare, Esc per annullare)">⌨ Scrivi i valori</button>
+      <button class="btn" id="btn-help" type="button">Guida</button>
+      <button class="btn" id="btn-save" type="button">Salva configurazione</button>
+      <button class="btn" id="btn-open" type="button">Apri configurazione</button>
+      <input type="file" id="file-open" accept=".json,application/json" hidden>
+      <button class="btn" id="btn-reset" type="button">Ripristina</button>
+      <button class="btn btn--primary" id="btn-print" type="button">Stampa in PDF</button>
+    </div>
+    <div class="modelbar" role="group" aria-label="Modelli degli strumenti">
+      <span class="modelbar__title">Strumenti sul banco</span>
+      <label>Oscilloscopio <select id="model-scope"></select></label>
+      <label>Alimentatore <select id="model-psu"></select></label>
+      <label>Generatore <select id="model-gen"></select></label>
+    </div>
+  </header>
+
+  <main>
+    <!-- Ogni strumento viene disegnato dal file del suo modello (cartella modelli/) -->
+    <section class="inst inst--scope" id="inst-scope" aria-label="Oscilloscopio"></section>
+
+    <div class="lower">
+      <section class="inst inst--psu" id="inst-psu" aria-label="Alimentatore"></section>
+      <section class="inst inst--gen" id="inst-gen" aria-label="Generatore di funzioni"></section>
+    </div>
+
+    <!-- ===================== COLLEGAMENTI ===================== -->
+    <section class="bench" aria-labelledby="bench-title">
+      <h2 id="bench-title">Collegamenti sul banco</h2>
+      <div class="bench__grid">
+        <fieldset class="box">
+          <legend>Ingresso CH1</legend>
+          <label class="field">Collegato a
+            <select data-bind="bench.src.0" data-sources></select>
+          </label>
+          <label class="field">Sonda
+            <select data-bind="bench.probe.0" data-type="number"><option value="1">×1</option><option value="10">×10</option></select>
+          </label>
+          <label class="field">Compensazione della sonda: <output id="comp-0-val"></output>
+            <input id="comp-0" type="range" min="-1" max="1" step="0.01" data-bind="bench.comp.0" data-type="number">
+          </label>
+        </fieldset>
+
+        <fieldset class="box">
+          <legend>Ingresso CH2</legend>
+          <label class="field">Collegato a
+            <select data-bind="bench.src.1" data-sources></select>
+          </label>
+          <label class="field">Sonda
+            <select data-bind="bench.probe.1" data-type="number"><option value="1">×1</option><option value="10">×10</option></select>
+          </label>
+          <label class="field">Compensazione della sonda: <output id="comp-1-val"></output>
+            <input id="comp-1" type="range" min="-1" max="1" step="0.01" data-bind="bench.comp.1" data-type="number">
+          </label>
+        </fieldset>
+
+        <fieldset class="box box--rc">
+          <legend>Rete RC alimentata dal generatore</legend>
+          <div class="rc__form">
+            <label class="field">Tipo
+              <select data-bind="bench.rcType"><option value="LP">Passa-basso</option><option value="HP">Passa-alto</option></select>
+            </label>
+            <div class="field">Resistenza R
+              <span class="qty">
+                <input id="rc-r" type="text" inputmode="decimal" aria-label="Valore della resistenza">
+                <select id="rc-r-unit" aria-label="Unità della resistenza"><option value="1">Ω</option><option value="1e3">kΩ</option><option value="1e6">MΩ</option></select>
+              </span>
+            </div>
+            <div class="field">Capacità C
+              <span class="qty">
+                <input id="rc-c" type="text" inputmode="decimal" aria-label="Valore della capacità">
+                <select id="rc-c-unit" aria-label="Unità della capacità"><option value="1e-12">pF</option><option value="1e-9">nF</option><option value="1e-6">µF</option></select>
+              </span>
+            </div>
+            <p class="rc__calc">Frequenza di taglio <strong id="rc-fc"></strong><br>Costante di tempo τ = RC = <strong id="rc-tau"></strong></p>
+          </div>
+          <svg class="sch" viewBox="0 0 330 172" role="img" aria-labelledby="sch-title">
+            <title id="sch-title">Schema: generatore, rete RC, punti A e B dove si collegano le sonde</title>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <circle cx="40" cy="92" r="18"/>
+              <path d="M30 92 c3 -8 7 -8 10 0 s7 8 10 0"/>
+              <path d="M40 74 V34 H120"/>
+              <path d="M40 110 V140 M30 146 H50 L40 158 Z M40 140 V146"/>
+              <g id="sch-lp-series"><path d="M120 34 H158 M202 34 H240"/><rect x="158" y="27" width="44" height="14"/></g>
+              <g id="sch-hp-series"><path d="M120 34 H176 M184 34 H240 M176 21 V47 M184 21 V47"/></g>
+              <g id="sch-lp-shunt"><path d="M240 34 V84 M240 92 V140 M226 84 H254 M226 92 H254"/></g>
+              <g id="sch-hp-shunt"><path d="M240 34 V66 M240 110 V140"/><rect x="233" y="66" width="14" height="44"/></g>
+              <path d="M240 140 V146 M230 146 H250 L240 158 Z"/>
+            </g>
+            <circle cx="120" cy="34" r="3.6" fill="currentColor"/>
+            <circle cx="240" cy="34" r="3.6" fill="currentColor"/>
+            <text x="112" y="54" class="sch__node">A</text>
+            <text x="222" y="54" class="sch__node">B</text>
+            <text x="66" y="97" class="sch__lbl">GEN</text>
+            <text id="sch-series-label" x="180" y="17" text-anchor="middle" class="sch__lbl"></text>
+            <text id="sch-shunt-label" x="262" y="93" class="sch__lbl"></text>
+            <text id="sch-tag-a" x="120" y="14" text-anchor="middle" class="sch__tag"></text>
+            <text id="sch-tag-b" x="240" y="14" text-anchor="middle" class="sch__tag"></text>
+          </svg>
+        </fieldset>
+
+        <fieldset class="box box--wide">
+          <legend>Disturbo</legend>
+          <label class="field">Rumore sovrapposto all’uscita del generatore: <output id="noise-val"></output>
+            <input type="range" min="0" max="0.5" step="0.005" data-bind="bench.noise" data-type="number">
+          </label>
+        </fieldset>
+      </div>
+    </section>
+  </main>
+
+  <!-- Piè di pagina con copyright e logo (il logo è anche in img/pn.svg; img/pn-ing.svg è la variante «ing.») -->
+  <footer class="site-foot">
+    <svg class="pn-logo" viewBox="21 20 412 482" overflow="visible" role="img" aria-label="Logo PN – prof. Pasquale Naclerio"><g fill="currentColor"><path d="M29 39.45L29 332H53V70.63Z"/><path d="M52 69.33L377.5 492.29V494H365.42L52 86.73Z"/><path d="M369.5 254H386.5V494H369.5Z"/><path d="M84 28H314.88C391.11 28 424.72 74.88 424.72 124.7C424.72 175.83 385.02 228 290.72 228H213L204 217H290.5C383.4 217 408.54 160.69 408.54 124.23C408.54 92.36 390.06 39 306.07 39H96Z"/></g></svg>
+    <p>© 2026 prof. Pasquale Naclerio<br><span>Banco di misura – laboratorio virtuale. Tutti i diritti riservati.</span></p>
+  </footer>
+</div>
+
+<!-- Foglio che viene stampato (invisibile a video) -->
+<div id="report" class="report"></div>
+
+<!-- Piè di pagina dei fogli stampati: si ripete in fondo a ogni pagina -->
+<div class="print-foot" aria-hidden="true">
+  <svg class="pn-logo" viewBox="21 20 412 482" overflow="visible" role="img" aria-label="Logo PN – prof. Pasquale Naclerio"><g fill="currentColor"><path d="M29 39.45L29 332H53V70.63Z"/><path d="M52 69.33L377.5 492.29V494H365.42L52 86.73Z"/><path d="M369.5 254H386.5V494H369.5Z"/><path d="M84 28H314.88C391.11 28 424.72 74.88 424.72 124.7C424.72 175.83 385.02 228 290.72 228H213L204 217H290.5C383.4 217 408.54 160.69 408.54 124.23C408.54 92.36 390.06 39 306.07 39H96Z"/></g></svg>
+  <span>© 2026 prof. Pasquale Naclerio · Banco di misura – laboratorio virtuale</span>
+</div>
+
+<!-- ===================== FINESTRA DI STAMPA ===================== -->
+<dialog id="dlg-print" class="dlg" aria-labelledby="dlg-print-title">
+  <form method="dialog" class="dlg__form">
+    <h2 id="dlg-print-title">Stampa in PDF</h2>
+    <p class="dlg__hint">Si aprirà la stampa del browser: come stampante scegli «Salva come PDF».</p>
+    <div class="dlg__fields">
+      <label class="span2">Titolo dell’esperienza <input name="title" placeholder="Misure all’oscilloscopio"></label>
+      <label>Studente <input name="student" autocomplete="name"></label>
+      <label>Classe <input name="klass"></label>
+      <label class="span2">Note <textarea name="notes" rows="3" placeholder="Misure, osservazioni, calcoli…"></textarea></label>
+    </div>
+    <fieldset class="dlg__style">
+      <legend>Stile del foglio</legend>
+      <label class="dlg__main"><input type="radio" name="style" value="BC" checked> <span><b>Banco disegnato + riepilogo</b> (2 pagine)</span></label>
+      <label><input type="radio" name="style" value="classic"> Tecnico (tabelle)</label>
+      <label><input type="radio" name="style" value="A"> Scheda di misura</label>
+      <label><input type="radio" name="style" value="B"> Solo banco disegnato</label>
+      <label><input type="radio" name="style" value="C"> Solo riepilogo</label>
+      <label class="dlg__sol"><input type="checkbox" name="solutions"> Con le soluzioni (misure e calcoli già compilati)</label>
+    </fieldset>
+    <div class="dlg__cols">
+      <fieldset>
+        <legend>Contenuto</legend>
+        <label><input type="checkbox" name="screen" checked> Schermo dell’oscilloscopio</label>
+        <label><input type="checkbox" name="scope" checked> Impostazioni dell’oscilloscopio</label>
+        <label><input type="checkbox" name="gen" checked> Impostazioni del generatore</label>
+        <label><input type="checkbox" name="psu" checked> Impostazioni dell’alimentatore</label>
+        <label><input type="checkbox" name="bench" checked> Collegamenti e rete RC</label>
+      </fieldset>
+      <fieldset>
+        <legend>Schermo stampato</legend>
+        <label><input type="radio" name="theme" value="light" checked> Sfondo bianco, risparmia inchiostro</label>
+        <label><input type="radio" name="theme" value="dark"> Come appare a video</label>
+      </fieldset>
+    </div>
+    <div class="dlg__actions">
+      <button class="btn btn--plain" value="cancel" formnovalidate>Annulla</button>
+      <button class="btn btn--primary" value="ok">Crea il PDF</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===================== GUIDA ===================== -->
+<dialog id="dlg-help" class="dlg dlg--help" aria-labelledby="dlg-help-title">
+  <div class="dlg__head">
+    <h2 id="dlg-help-title">Guida</h2>
+    <button class="dlg__close" type="button" aria-label="Chiudi la guida">×</button>
+  </div>
+  <div class="dlg__body">
+    <h3>Come si usano i comandi</h3>
+    <p>Per girare una manopola in senso orario trascinala verso l’alto o verso destra, usa la rotella del mouse oppure, dopo averla selezionata, le frecce della tastiera. Tenendo premuto Maiusc la regolazione diventa fine; con un doppio clic la manopola torna al valore iniziale. Come sugli strumenti veri, VOLTS/DIV e TIME/DIV girati in senso orario ingrandiscono la traccia: meno volt o meno tempo per ogni divisione.</p>
+    <p>In alto, in «Strumenti sul banco», scegli marca e modello di oscilloscopio, alimentatore e generatore: le regolazioni restano le stesse, cambia il pannello.</p>
+    <p>Con «⌨ Scrivi i valori» attivo, il numero sotto ogni manopola diventa un campo: fai clic, scrivi il valore e premi Invio (Esc annulla). Puoi usare la virgola e i prefissi, ad esempio 2 V, 200 mV, 50µs, 1,5k, −2 div. Le manopole a scatti, come VOLTS/DIV e TIME/DIV, vanno sul valore più vicino della scala; luminosità, fuoco e VAR si scrivono in percentuale (VAR: 0 oppure CAL = calibrato). Un valore non valido diventa rosso. In questo modo i valori restano visibili anche se «Valori sulle manopole» è spento.</p>
+    <p>Con «Valori sulle manopole» disattivato restano visibili solo le scale incise sul pannello (VOLTS/DIV, TIME/DIV): utile quando i valori vanno ricavati misurando sullo schermo.</p>
+
+    <div id="help-models"></div>
+
+    <h3>Collegamenti sul banco</h3>
+    <p>Qui scegli dove sono collegate le sonde: uscita del generatore, punti A e B della rete RC, uscita TTL, calibratore dell’oscilloscopio o uscite dell’alimentatore. La sonda ×10 divide il segnale per 10: va compensata con il cursore, osservando l’onda quadra del calibratore. Il disturbo aggiunge rumore al generatore per sperimentare il trigger.</p>
+
+    <h3>Esperienze suggerite</h3>
+    <ol>
+      <li>Misura ampiezza picco-picco, periodo e frequenza di una sinusoide contando le divisioni.</li>
+      <li>Aggiungi un offset e confronta l’accoppiamento DC con quello AC.</li>
+      <li>Onda quadra a 20 Hz in accoppiamento AC: osserva l’inclinazione dei tratti orizzontali.</li>
+      <li>CH1 sul punto A e CH2 sul punto B: misura attenuazione e sfasamento della rete RC al variare della frequenza, poi passa in X-Y e osserva l’ellisse.</li>
+      <li>Sonda ×10 sul calibratore: regola la compensazione finché l’onda è perfettamente quadra.</li>
+      <li>Collega un canale all’uscita A dell’alimentatore, accoppiamento DC: misura la tensione contando le divisioni e confrontala con il display.</li>
+      <li>Porta il livello di trigger oltre i picchi del segnale e confronta AUTO e NORM; aggiungi disturbo e prova HF REJ.</li>
+      <li>Confronta ALT e CHOP a 0,5 s/div e a 2 µs/div.</li>
+      <li>Misura il tempo di salita di un’onda quadra a 100 kHz con ×10 MAG e le linee 10% e 90%.</li>
+    </ol>
+
+    <h3>Stampa in PDF</h3>
+    <p>Lo stile predefinito ha due pagine: il banco disegnato, con strumenti, manopole e cavi, e il riepilogo, con le misure segnate sullo schermo, il calcolo passo per passo e i dettagli del circuito (schema, costante di tempo, frequenza di taglio, valori previsti dalla teoria da confrontare con le misure). Con «Con le soluzioni» le parti da compilare sono già riempite. Lo stile «Tecnico» è il foglio con le tabelle.</p>
+    <p>«Stampa in PDF» compone un foglio A4 con l’immagine dello schermo, le impostazioni dell’oscilloscopio, del generatore, dell’alimentatore e dei collegamenti, e i dati dello studente. Nella finestra del browser scegli «Salva come PDF». In modo SINGLE viene stampata l’ultima scansione eseguita.</p>
+
+    <h3>Semplificazioni del modello</h3>
+    <p>I segnali sono calcolati in regime periodico: i transitori all’accensione del generatore o al cambio di un componente non compaiono. La rete RC è considerata non caricata dalla sonda, il disturbo è rumore bianco con banda di circa 1 MHz e il generatore ha un’uscita ideale senza carico.</p>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/format.js"></script>
+<script src="js/state.js"></script>
+<script src="js/core/fft.js"></script>
+<script src="js/core/filters.js"></script>
+<script src="js/core/synth.js"></script>
+<script src="js/models.js"></script>
+<script src="js/core/generator.js"></script>
+<script src="js/core/psu.js"></script>
+<script src="js/core/engine.js"></script>
+<script src="js/render/crt.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/ui/controls.js"></script>
+<script src="js/ui/bench.js"></script>
+<script src="js/ui/print.js"></script>
+<script src="js/ui/print-styles.js"></script>
+<!-- Modelli di strumento: per aggiungerne uno, crea il file e aggiungi qui la sua riga -->
+<script src="modelli/oscilloscopi/hameg-hm407.js"></script>
+<script src="modelli/oscilloscopi/labos-2020.js"></script>
+<script src="modelli/alimentatori/hameg-hm8040-2.js"></script>
+<script src="modelli/generatori/hameg-hm8030-5.js"></script>
+<script src="modelli/generatori/labos-fg2.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

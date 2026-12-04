@@ -1,0 +1,153 @@
+/* instruments.css — Corpo dell'oscilloscopio, tubo a raggi catodici, corpo del generatore */
+
+/* ---------- Oscilloscopio ---------- */
+.scope {
+  --ink: #1f2c39; --ink-soft: #485665;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--panel-top), var(--panel-bot));
+  border-radius: 14px;
+  padding: 12px 18px 18px;
+  margin: 8px;
+  box-shadow: 0 0 0 7px #4b535a, 0 0 0 8px #23282c, 0 26px 50px rgba(0, 0, 0, 0.55);
+}
+
+.nameplate {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 0 4px 12px; font-size: 12px; letter-spacing: 0.16em;
+}
+.brand { font-weight: 700; font-size: 17px; letter-spacing: 0.22em; }
+
+.scope__face { display: grid; grid-template-columns: minmax(360px, 0.92fr) minmax(0, 1.2fr); gap: 22px; }
+@media (max-width: 1220px) { .scope__face { grid-template-columns: 1fr; } }
+
+.scope__left { display: flex; flex-direction: column; gap: 14px; }
+.scope__right { display: grid; gap: 20px; align-content: start; }
+
+/* cornice e tubo */
+.bezel {
+  background: linear-gradient(160deg, #2a2f33, #15181b);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.crt {
+  position: relative;
+  aspect-ratio: 10.7 / 8.7;
+  border-radius: 16px / 14px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #14261d 0%, #0b150f 58%, #050906 100%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+.crt canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.crt__trace { mix-blend-mode: screen; }
+.crt__glass {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 28% 12%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.display-ctl {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 12px 14px; padding: 2px 4px;
+}
+
+/* sezioni serigrafate */
+.sect {
+  position: relative;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  padding: 22px 12px 12px;
+}
+.sect__title {
+  position: absolute; top: -10px; left: 12px; margin: 0;
+  background: var(--ink); color: #e3e6df;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+  padding: 2px 9px 1px; border-radius: 2px;
+}
+
+.vert { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; }
+.vert__ch {
+  display: grid; grid-template-columns: auto auto; gap: 10px 16px;
+  justify-content: center; justify-items: center; align-items: end;
+}
+.ch-title { grid-column: 1 / -1; justify-self: start; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; }
+.vert__mode {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 0 14px;
+  border-left: 1px dashed rgba(31, 44, 57, 0.4);
+  border-right: 1px dashed rgba(31, 44, 57, 0.4);
+}
+.stack { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.row2 { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 20px; }
+.hor { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 12px 14px; }
+.trig { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 14px; }
+.trig__knobs { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.trig__sel { display: flex; flex-direction: column; gap: 10px; }
+.trig__row { display: flex; gap: 14px; flex-wrap: wrap; }
+.trig__status { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+
+@media (max-width: 820px) {
+  .vert { grid-template-columns: 1fr; }
+  .vert__mode { flex-direction: row; flex-wrap: wrap; justify-content: center; border: none; border-top: 1px dashed rgba(31, 44, 57, 0.4); border-bottom: 1px dashed rgba(31, 44, 57, 0.4); padding: 12px 0; }
+  .row2 { grid-template-columns: 1fr; }
+}
+
+/* morsetto del calibratore */
+.term { display: flex; align-items: center; gap: 8px; font-size: 10.5px; line-height: 1.2; letter-spacing: 0.04em; }
+.term__pin {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f3e7b0, #b8973a 60%, #6d5719);
+  box-shadow: 0 0 0 3px #2b2f33, 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* connettori BNC (decorativi) */
+.bnc { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bnc__ring {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle, #1a1c1e 0 22%, #c9cdcf 24% 44%, #8d9396 46% 58%, #e4e7e8 60% 72%, #7b8185 74%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.bnc--s .bnc__ring { width: 24px; height: 24px; }
+.bnc__label { font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
+
+/* oscilloscopio spento: spie spente */
+body.scope-off .scope .led:not(.is-on) { opacity: 0.85; }
+
+/* ---------- Generatore ---------- */
+.gen {
+  --ink: var(--gen-ink); --ink-soft: var(--gen-soft);
+  color: var(--gen-ink);
+  background: linear-gradient(180deg, var(--gen-top), var(--gen-bot));
+  border-radius: 12px;
+  padding: 12px 18px 18px;
+  margin: 8px;
+  box-shadow: 0 0 0 6px #1d2124, 0 0 0 7px #0f1113, 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+.gen .sect { border-color: rgba(233, 236, 229, 0.45); }
+.gen .sect__title { background: var(--accent); color: #1d1f1a; }
+
+.gen__top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-bottom: 22px; }
+.display {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 6px; cursor: text;
+  background: #0b0d0e;
+  box-shadow: inset 0 2px 8px #000, 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.display__units { display: flex; flex-direction: column; gap: 4px; }
+.display__edit {
+  position: absolute; inset: 6px; width: calc(100% - 12px);
+  font: 600 1.6rem var(--font); text-align: right;
+  color: #ff5a46; background: #160807; border: 1px solid #ff5a46; border-radius: 4px; padding: 0 10px;
+}
+.display.is-edit #m-seg { visibility: hidden; }
+
+.gen__grid { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 18px; }
+.gen__col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.gen__pair { display: flex; align-items: flex-end; gap: 10px; }
+.gen__out { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-around; gap: 14px 18px; }
+.gen__btns { display: flex; flex-direction: column; gap: 10px; }
+.gen__terms { display: flex; align-items: flex-end; gap: 14px; }
+@media (max-width: 700px) { .gen__grid { grid-template-columns: 1fr; } }

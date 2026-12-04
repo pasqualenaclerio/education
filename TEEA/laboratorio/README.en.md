@@ -10,6 +10,10 @@ The web apps themselves are stored in each class's `laboratorio` folder:
 - [`4MAT/laboratorio`](../4MAT/laboratorio/)
 - [`5MAT/laboratorio`](../5MAT/laboratorio/)
 
+The exception is the **instrument simulators**, shared by all classes, which are stored here:
+
+- [`oscilloscopio-lab`](oscilloscopio-lab/) — Measurement bench: oscilloscope, power supply and function generator (in Italian)
+
 ---
 
 **Author:** Professor Pasquale Naclerio  

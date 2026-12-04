@@ -10,6 +10,10 @@ Le web app vere e proprie si trovano nelle cartelle `laboratorio` di ogni classe
 - [`4MAT/laboratorio`](../4MAT/laboratorio/)
 - [`5MAT/laboratorio`](../5MAT/laboratorio/)
 
+Fanno eccezione i **simulatori di strumenti**, comuni a tutte le classi, che stanno qui:
+
+- [`oscilloscopio-lab`](oscilloscopio-lab/) — Banco di misura: oscilloscopio, alimentatore e generatore di funzioni
+
 ---
 
 **Autore:** Prof. Pasquale Naclerio  

@@ -41,6 +41,7 @@ The materials are mainly intended for the **MAT – Manutenzione e Assistenza Te
 **Educational web apps** that run in the browser during laboratory activities: circuit simulations, graphs and signals.
 
 <a class="btn" href="/education/TEEA/laboratorio/index.en.html">TEEA web apps</a>
+<a class="btn btn-ciano" href="/education/TEEA/laboratorio/oscilloscopio-lab/">Oscilloscope</a>
 
 ## Use of the material
 

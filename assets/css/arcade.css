@@ -133,6 +133,8 @@ pre code { background: none; padding: 0; }
 .btn-pdf::before { content: '⬇ '; }
 .btn-rosa { background: var(--rosa); color: var(--bianco); }
 .btn-rosa:hover { background: #ee4d82; color: var(--bianco); }
+a.btn-ciano { background: var(--ciano); color: var(--bianco); }
+a.btn-ciano:hover { background: #22bccf; color: var(--bianco); }
 
 /* ---------- materiali delle lezioni: pulsantini dentro le card LV del Programma ----------
    <span class="chips-mat"><a class="chip" href="…" download>PDF</a> <a class="chip form" …>Formulario</a>

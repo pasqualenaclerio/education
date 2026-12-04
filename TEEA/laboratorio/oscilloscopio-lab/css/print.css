@@ -1,0 +1,58 @@
+/* print.css — Foglio A4 prodotto da "Stampa in PDF". A video resta nascosto. */
+
+@media screen {
+  .report { display: none; }
+}
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+
+  /* Ogni foglio: contenuto in alto, piè di pagina (logo e copyright) spinto in fondo.
+     Altezza minore dell'area utile di A4 anche con i margini più larghi di Safari. */
+  .ps-sheet { min-height: 252mm; display: flex; flex-direction: column; }
+  .ps-sheet + .ps-sheet { break-before: page; }
+  .ps-foot {
+    margin-top: auto; display: flex; align-items: center; gap: 2.5mm;
+    padding-top: 1.5mm; border-top: 0.5pt solid #b9c3cc;
+    font-family: var(--font); font-size: 8pt; color: #5d6873; break-inside: avoid;
+  }
+  .ps-foot .pn-logo { height: 7mm; width: auto; color: #15202a; }
+  .print-foot { display: none !important; }
+
+  html, body { background: #fff !important; }
+  body { color: #15202a; }
+  .app, dialog { display: none !important; }
+
+  .report { display: block; font-family: var(--font); color: #15202a; font-size: 10pt; line-height: 1.35; }
+
+  .rep__head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm;
+    border-bottom: 1.2pt solid #15202a; padding-bottom: 3mm; margin-bottom: 4mm;
+  }
+  .rep__head h1 { margin: 0; font-size: 17pt; font-weight: 600; }
+  .rep__sub { margin: 1mm 0 0; font-size: 9.5pt; color: #4a5866; }
+  .rep__meta { margin: 0; display: grid; grid-template-columns: auto auto; gap: 0.8mm 4mm; font-size: 10pt; white-space: nowrap; }
+  .rep__meta dt { color: #4a5866; }
+  .rep__meta dd { margin: 0; font-weight: 600; }
+
+  .rep__screen { margin: 0 0 5mm; text-align: center; break-inside: avoid; }
+  .rep__screen img { width: 72mm; max-width: 100%; height: auto; border-radius: 2mm; }
+  .rep__screen figcaption {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1mm 6mm;
+    margin-top: 1.5mm; font-size: 9.5pt; font-weight: 600;
+  }
+
+  .rep__tables { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+  .rep__tbl { width: 100%; border-collapse: collapse; margin: 0 0 3mm; font-size: 8.3pt; break-inside: avoid; }
+  .rep__tbl caption {
+    text-align: left; font-weight: 700; font-size: 10.5pt;
+    padding-bottom: 1mm; border-bottom: 0.9pt solid #15202a;
+  }
+  .rep__tbl th { text-align: left; font-weight: normal; color: #4a5866; padding: 0.4mm 2mm 0.4mm 0; vertical-align: top; width: 36%; }
+  .rep__tbl td { padding: 0.4mm 0; vertical-align: top; }
+  .rep__tbl tr { border-bottom: 0.4pt solid #c9d0d6; }
+
+  .rep__notes { break-inside: avoid; margin-top: 2mm; }
+  .rep__notes h2 { font-size: 10.5pt; margin: 0 0 1mm; border-bottom: 0.9pt solid #15202a; padding-bottom: 1mm; }
+  .rep__notes p { margin: 0; white-space: normal; }
+}
